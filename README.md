@@ -19,7 +19,7 @@ then built the modelling on a leakage-checked protocol with a held-out test set.
 | **At what threshold does a retention offer pay off?** | Contact customers above **24%** churn probability (near-optimal from 20% to 32%): catches **83%** of churners at **50%** precision, contacting 44% of customers. |
 | **What is it worth?** | **$13,891 net per 1,000 customers** (95% CI $11,606-$16,067) under the stated assumptions: **$2,473 more** than the best simple rule (CI $1,750-$3,198). Still profitable down to a **4.3% save rate**. |
 
-> **The finding I would defend in an interview:** the model class barely matters; the *decision* does. At the default 0.50
+> **Key takeaway:** the model class barely matters; the *decision* does. At the default 0.50
 > threshold the very same model earns $11,068 per 1,000 customers, *less* than the one-line rule
 > "offer every month-to-month customer" ($11,419). Only the cost-based threshold turns predictions
 > into money, and accuracy would have picked the wrong cut-off.
@@ -62,7 +62,7 @@ A missed churner costs *s·V*; a wasted offer costs *C*: **that ratio, not 0.5, 
 
 ## 2. Data, split strategy and leakage checks
 
-* **Source:** IBM Telco Customer Churn (Kaggle): 7,043 customers, 26.5% churned.
+* **Source:** [IBM Telco Customer Churn (Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn): 7,043 customers, 26.5% churned.
   The file is flat; to mirror a warehouse, `sql/features/00_schema.sql` normalises it into four tables (keys and `CHECK` constraints)
   and `01_model_table.sql` rebuilds the modelling table with **JOINs** (a test proves the round trip is lossless). The dataset
   has no support-ticket table, so no "support-call" features exist; support coverage comes from the TechSupport / OnlineSecurity flags.
@@ -362,16 +362,6 @@ Reproduce with `python scripts/run_analysis.py`; details in [`reports/retention_
 Two headline results were wrong (a collinear `MonthlyCharges` driver and an invalid $244 "CLV") and several labels were inconsistent. All fixed, each with a
 regression test: [`docs/ANALYST_PROJECT_REVIEW.md`](docs/ANALYST_PROJECT_REVIEW.md).
 
-## Resume bullets (every number below is in this repo)
-
-* *Phase 2 (ATS-friendly):* Built and benchmarked churn-prediction models (logistic regression, XGBoost, LightGBM, Random Forest) on 7,043 customers with Python, SQL and scikit-learn: leakage-checked,
-  cross-validated and Optuna-tuned against a fair baseline; hold-out ROC-AUC 0.848 (95% CI 0.826-0.869), showing boosting added nothing measurable over a log-tenure logistic model.
-* Derived a cost-optimal retention threshold (24% churn probability) from an offer-cost / save-rate cost matrix: 83% recall at 50% precision and $13,891 net benefit per 1,000 customers
-  (95% CI $11,606-$16,067), $2,473 above the best rule-based targeting; sensitivity analysis shows a 4.3% break-even save rate. Used SHAP to identify
-  tenure, internet service type and contract type as the top churn drivers.
-* *Phase 1 (corrected):* Analysed 7,043 telecom customers with SQL, Python and SciPy: identified contract type, tenure and payment method as the strongest churn drivers (Cramér's V 0.41 / 0.35 / 0.30), isolated a
-  954-customer high-risk segment (63% churn) and sized $1.67M of annualised revenue already lost to churn; built an interactive offline HTML dashboard and a Streamlit decision app.
-
 ## Data and licence
 
-Data: IBM sample dataset *Telco Customer Churn* (a fictional telco), as distributed on Kaggle; check the current licence and availability before redistributing. Code: MIT (see `LICENSE`).
+Data: IBM sample dataset [*Telco Customer Churn*](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) (a fictional telco), as distributed on Kaggle; check the current licence and availability before redistributing. Code: MIT (see `LICENSE`).
