@@ -30,8 +30,8 @@ then built the modelling on a leakage-checked protocol with a held-out test set.
 
 | Deliverable | What it shows | How to open |
 |---|---|---|
-| **Offline Web Dashboard** | Executive audit, 7-node KPI strip, traffic-light risk gauges, live browser cost-threshold simulator, and top-250 call-list CSV exporter | Open [`dashboards/web/index.html`](dashboards/web/index.html) directly in any browser (zero install, works offline) |
-| **Streamlit Workspace (`ChurnIQ`)** | 4-page interactive app: Overview, Accounts & Risk Map bubble explorer, Live Customer Scorer with grouped SHAP attributions, and Fairness/Diagnostics | Run `streamlit run dashboards/streamlit/app.py` |
+| **Interactive Web Dashboard** | Executive audit, 7-node KPI strip, traffic-light risk gauges, live browser cost-threshold simulator, and top-250 call-list CSV exporter | **[Live Demo (GitHub Pages)](https://saptarsisaha-07.github.io/customer-churn-prediction-and-retention/dashboards/web/index.html)** · or open [`dashboards/web/index.html`](dashboards/web/index.html) offline |
+| **Streamlit Workspace (`ChurnIQ`)** | 4-page interactive app: Overview, Accounts & Risk Map bubble explorer, Live Customer Scorer with grouped SHAP attributions, and Fairness/Diagnostics | **[Live App (Streamlit Cloud)](https://churniq-retention.streamlit.app/)** · or run `streamlit run dashboards/streamlit/app.py` |
 | **1-Page Executive Brief (PDF)** | Stakeholder summary of the 24% decision rule, net benefit comparison, and retention actions | [`reports/business_summary.pdf`](reports/business_summary.pdf) |
 | **Governance & Playbook** | Subgroup fairness check, leakage verification, assumptions, and segment-level actions | [`reports/model_card.md`](reports/model_card.md) · [`reports/retention_playbook.md`](reports/retention_playbook.md) |
 
