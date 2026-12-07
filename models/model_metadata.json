@@ -1,0 +1,66 @@
+{
+  "model": "logreg_log_tenure",
+  "model_label": "Logistic regression (log-tenure baseline)",
+  "hyperparameters": {
+    "C": 0.9846738873614566
+  },
+  "features_used": [
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "tenure"
+  ],
+  "features_dropped": {
+    "gender": "no association with churn (chi-square test, see diagnostics.csv) and a protected attribute",
+    "SeniorCitizen": "protected attribute (age) that adds no measurable signal once the other features are in (feature_ablation.csv, set H vs D)",
+    "TotalCharges": "redundant with tenure x MonthlyCharges (r ~ 1) and carries no label information: collinear, not leaky",
+    "MonthlyCharges": "a price list: almost fully determined by the service columns (R^2 ~ 1, VIF in the hundreds); adds no information"
+  },
+  "decision_threshold": 0.24,
+  "threshold_plateau": [
+    0.20000000000000004,
+    0.32
+  ],
+  "business_assumptions": {
+    "offer_cost": 25.0,
+    "save_rate": 0.25,
+    "gross_margin": 0.5,
+    "horizon_months": 12
+  },
+  "trained_on_rows": 7043,
+  "data_hash": 4459137741031957994,
+  "refit_note": "Reported metrics come from the train/test protocol; this artifact is the same pipeline refit on all rows.",
+  "test_metrics": {
+    "roc_auc": [
+      0.848166,
+      0.826472,
+      0.869186
+    ],
+    "pr_auc": [
+      0.672384,
+      0.625153,
+      0.719298
+    ]
+  },
+  "versions": {
+    "python": "3.13.7",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "optuna": "5.1.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.1"
+  }
+}

@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Churn &amp; Retention Audit Dashboard</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --ink: #2C3036;
+    --ink-soft: #4B5563;
+    --muted: #6E7681;
+    --border: #DCE0E6;
+    --plum: #7A2360;
+    --plum-dark: #5E1949;
+    --plum-soft: #F9EFF6;
+    --teal-deep: #0E4D64;
+    --teal: #1D6FA5;
+    --teal-mid: #3895D3;
+    --teal-light: #7EC8F2;
+    --teal-soft: #EEF6FA;
+    --green: #149A4B;
+    --amber: #F4B400;
+    --red: #E53935;
+    --shadow: 0 1px 3px rgba(44, 48, 54, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Segoe UI', Calibri, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Balanced Executive Header (Petrol-Teal to Plum gradient, zero navy/black) */
+  .report-header {
+    background: linear-gradient(115deg, #0E4D64 0%, #165B72 52%, #6E1F58 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid #7A2360;
+    padding: 1.35rem clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .header-copy {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+
+  .header-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #BCE6F7;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 0.16rem 0.58rem;
+    border-radius: 3px;
+    margin-bottom: 0.45rem;
+  }
+
+  .header-inner h1 {
+    margin: 0 0 0.25rem;
+    font-size: clamp(1.3rem, 1.9vw, 1.66rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+
+  .header-inner p.sub {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #DFEEF4;
+    max-width: 68ch;
+  }
+
+  .header-badges {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) {
+    .header-badges { flex-wrap: wrap; }
+  }
+
+  .h-badge {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 6px;
+    padding: 0.55rem 0.9rem;
+    min-width: 122px;
+    text-align: left;
+  }
+
+  .h-badge .hv {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.15;
+  }
+
+  .h-badge .hl {
+    font-size: 0.7rem;
+    color: #D2E8F0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 0.15rem;
+  }
+
+  /* Navigation & Slice Bar */
+  .nav-strip {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem clamp(1.25rem, 3.5vw, 2.5rem);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .nav-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    background: #F1F3F6;
+    padding: 0.22rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.42rem 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover { color: var(--plum); }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--plum);
+    box-shadow: var(--shadow);
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-lbl {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .chip-group { display: inline-flex; gap: 0.3rem; flex-wrap: wrap; }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.77rem;
+    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--plum); color: var(--plum); }
+  .chip.active {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: #FFFFFF;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.2rem clamp(1.25rem, 3.5vw, 2.5rem) 2.2rem;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Reference-Style Horizontal KPI Timeline Strip */
+  .kpi-timeline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.1rem 1rem 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .kpi-timeline-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(110px, 1fr));
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 980px) {
+    .kpi-timeline-track { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .kpi-timeline-track::before { display: none; }
+  }
+
+  .kpi-timeline-track::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 6%;
+    right: 6%;
+    height: 1.5px;
+    background: #D5DCE3;
+    z-index: 0;
+  }
+
+  .kpi-node {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 0 0.25rem;
+  }
+
+  .kpi-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2.5px solid var(--teal);
+    margin: 0 auto 0.55rem;
+  }
+  .kpi-node.plum .kpi-dot { border-color: var(--plum); }
+
+  .kpi-node .val {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    line-height: 1.15;
+  }
+  .kpi-node.plum .val { color: var(--plum); }
+
+  .kpi-node .lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.22rem;
+    line-height: 1.25;
+  }
+
+  /* Reference Asymmetric Bento Layout */
+  .bento-main {
+    display: grid;
+    grid-template-columns: 2.15fr 1.05fr;
+    gap: 0.95rem;
+    margin-bottom: 1rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1020px) {
+    .bento-main { grid-template-columns: 1fr; }
+  }
+
+  .bento-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .row-top-charts {
+    display: grid;
+    grid-template-columns: 1.35fr 0.8fr 0.8fr;
+    gap: 0.95rem;
+  }
+
+  .row-bottom-charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.95rem;
+  }
+
+  @media (max-width: 860px) {
+    .row-top-charts, .row-bottom-charts { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.95rem 1.05rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .card-sub {
+    margin: 0.1rem 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .svg-box { position: relative; height: 225px; }
+  .svg-box.tall { height: 245px; }
+  .svg-box svg, .donut-tall svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  .gauge-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 195px;
+  }
+
+  .gauge-val {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: -0.35rem;
+  }
+
+  .gauge-cap {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .donut-tall {
+    position: relative;
+    height: 315px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .donut-center {
+    position: absolute;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .donut-center .big {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    line-height: 1.1;
+  }
+
+  .donut-center .small {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .tier-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+
+  .tier-item {
+    background: #F9FAFB;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.45rem 0.65rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .tier-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.81rem;
+    background: var(--surface);
+  }
+
+  th {
+    text-align: left;
+    background: var(--teal-deep);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.62rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.56rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--ink-soft);
+  }
+
+  tbody tr:hover { background: #F9FAFB; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .prob-cell { min-width: 118px; }
+  .prob-row { display: flex; align-items: center; gap: 0.5rem; }
+  .prob-bar-bg {
+    flex: 1;
+    height: 7px;
+    background: #E5E7EB;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prob-bar-fill { height: 100%; border-radius: 999px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.16rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .badge-high { background: var(--plum-soft); color: var(--plum-dark); border: 1px solid #E9C6DF; }
+  .badge-med { background: #FFF8E6; color: #9A6700; border: 1px solid #FDE68A; }
+  .badge-low { background: #ECFDF3; color: #0E7A3C; border: 1px solid #A7F3D0; }
+
+  .driver-pill {
+    display: inline-block;
+    font-size: 0.71rem;
+    background: #F4F5F7;
+    border: 1px solid #E2E5EA;
+    color: var(--ink-soft);
+    border-radius: 4px;
+    padding: 0.12rem 0.4rem;
+    margin: 0.1rem 0.14rem 0.1rem 0;
+  }
+
+  .action-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--teal-deep);
+    background: var(--teal-soft);
+    border: 1px solid #BBDCEE;
+    border-radius: 4px;
+    padding: 0.18rem 0.48rem;
+  }
+
+  /* Simulator & Call List Controls */
+  .sim-layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 960px) { .sim-layout { grid-template-columns: 1fr; } }
+
+  .slider-block { margin-bottom: 0.95rem; }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.81rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .slider-top span.v { color: var(--plum); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--plum); cursor: pointer; }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 0.42rem 0.82rem;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .btn:hover { background: #F3F4F6; }
+  .btn-plum {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: #FFFFFF;
+  }
+  .btn-plum:hover { background: var(--plum-dark); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+  }
+
+  .toolbar-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+  .input, .select {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.81rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 5px;
+  }
+
+  .whatif-banner {
+    background: var(--plum-soft);
+    border: 1px solid #E5C2DA;
+    border-left: 4px solid var(--plum);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .whatif-banner h3 { margin: 0 0 0.2rem; font-size: 0.98rem; color: var(--plum-dark); }
+  .whatif-banner p { margin: 0 0 0.75rem; font-size: 0.82rem; color: #5C3350; }
+
+  .whatif-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  @media (max-width: 780px) { .whatif-grid { grid-template-columns: 1fr; } }
+
+  .whatif-box {
+    background: #FFFFFF;
+    border: 1px solid #E5C2DA;
+    border-radius: 6px;
+    padding: 0.7rem 0.95rem;
+  }
+
+  .whatif-box .wb-v { font-size: 1.38rem; font-weight: 700; color: var(--plum); }
+  .whatif-box .wb-l { font-size: 0.75rem; color: var(--muted); }
+
+  .svg-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: #2C3036;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.36rem 0.6rem;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+    white-space: nowrap;
+  }
+
+  footer {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.1rem clamp(1.25rem, 3.5vw, 2.5rem) 2rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  footer a { color: var(--teal-deep); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="header-inner">
+    <div class="header-copy">
+      <div class="header-eyebrow">Customer Churn Intelligence &middot; SQL + ML Decision Hub</div>
+      <h1>Customer Churn Audit Dashboard: Risk Drivers, Cost Threshold &amp; Retention Actions</h1>
+      <p class="sub">Descriptive SQL cohorts, calibrated churn probabilities, grouped SHAP drivers, and cost-optimal retention targeting across 7,043 customers.</p>
+    </div>
+    <div class="header-badges">
+      <div class="h-badge">
+        <div class="hv" id="hdr-churn">26.5%</div>
+        <div class="hl">Base Churn Rate</div>
+      </div>
+      <div class="h-badge">
+        <div class="hv" id="hdr-cutoff">24%</div>
+        <div class="hl">Optimal Cutoff</div>
+      </div>
+      <div class="h-badge">
+        <div class="hv" id="hdr-net">$13,891</div>
+        <div class="hl">Net Benefit / 1K</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-strip" aria-label="Dashboard views">
+  <div class="nav-inner">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Executive Audit</button>
+      <button class="tab-btn" data-tab="simulator" role="tab" aria-selected="false">Cost-Threshold Simulator</button>
+      <button class="tab-btn" data-tab="calllist" role="tab" aria-selected="false">Retention Call List (<span id="nav-call-count">1,438</span>)</button>
+    </div>
+    <div class="filter-group" id="contract-filter-bar">
+      <span class="filter-lbl">Contract Slice:</span>
+      <div class="chip-group" id="contract-chips">
+        <button class="chip active" data-contract="All">All</button>
+        <button class="chip" data-contract="Month-to-month">Month-to-month</button>
+        <button class="chip" data-contract="One year">One year</button>
+        <button class="chip" data-contract="Two year">Two year</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- TAB 1: EXECUTIVE AUDIT -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="kpi-timeline">
+      <div class="kpi-timeline-track">
+        <div class="kpi-node">
+          <div class="kpi-dot"></div>
+          <div class="val" id="kpi-customers">7,043</div>
+          <div class="lbl" id="kpi-customers-sub">Total Customers</div>
+        </div>
+        <div class="kpi-node plum">
+          <div class="kpi-dot"></div>
+          <div class="val" id="kpi-churned">1,869</div>
+          <div class="lbl">Churned Customers</div>
+        </div>
+        <div class="kpi-node plum">
+          <div class="kpi-dot"></div>
+          <div class="val" id="kpi-revenue-risk">$1,669,570</div>
+          <div class="lbl">Annual Revenue Lost</div>
+        </div>
+        <div class="kpi-node">
+          <div class="kpi-dot"></div>
+          <div class="val" id="kpi-avg-tenure">32.4 mo</div>
+          <div class="lbl" id="kpi-avg-monthly">Avg Tenure ($64.76/mo)</div>
+        </div>
+        <div class="kpi-node">
+          <div class="kpi-dot"></div>
+          <div class="val" id="kpi-roc">0.848</div>
+          <div class="lbl">Held-Out ROC-AUC</div>
+        </div>
+        <div class="kpi-node plum">
+          <div class="kpi-dot"></div>
+          <div class="val" id="kpi-net-1k">$13,891</div>
+          <div class="lbl">Model Net Benefit / 1K</div>
+        </div>
+        <div class="kpi-node">
+          <div class="kpi-dot"></div>
+          <div class="val" id="kpi-call-size">1,438</div>
+          <div class="lbl">Actionable Call Leads</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-main">
+      <div class="bento-left">
+        <!-- Row 1: Bar Chart + Two Traffic-Light Gauges -->
+        <div class="row-top-charts">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="segment-chart-title">Churn Rate by Contract</h2>
+              </div>
+              <div class="chip-group" id="dim-chips">
+                <button class="chip active" data-dim="contract">Contract</button>
+                <button class="chip" data-dim="tenure">Tenure</button>
+                <button class="chip" data-dim="payment">Payment</button>
+                <button class="chip" data-dim="internet">Internet</button>
+                <button class="chip" data-dim="support">Support</button>
+              </div>
+            </div>
+            <div class="svg-box" id="chart-segment"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Churn Rate</h2>
+                <p class="card-sub" id="gauge-churn-sub">Overall snapshot</p>
+              </div>
+            </div>
+            <div class="gauge-wrap">
+              <div id="gauge-churn" style="width:190px;height:130px;"></div>
+              <div class="gauge-val" id="gauge-churn-val">26.5%</div>
+              <div class="gauge-cap">Base churn rate</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Model Capture</h2>
+                <p class="card-sub">At 24% cutoff</p>
+              </div>
+            </div>
+            <div class="gauge-wrap">
+              <div id="gauge-recall" style="width:190px;height:130px;"></div>
+              <div class="gauge-val" id="gauge-recall-val">83.4%</div>
+              <div class="gauge-cap">Churners caught</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Horizontal Drivers + Trend Curve -->
+        <div class="row-bottom-charts">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="driver-chart-title">Top Churn Drivers (SHAP Share)</h2>
+              </div>
+              <div class="chip-group" id="driver-chips">
+                <button class="chip active" data-driver="shap">SHAP %</button>
+                <button class="chip" data-driver="logreg">LogReg Coef</button>
+                <button class="chip" data-driver="revlost">Rev Lost</button>
+              </div>
+            </div>
+            <div class="svg-box tall" id="chart-drivers"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Net Benefit by Threshold</h2>
+                <p class="card-sub">Plum curve peaks at 24% vs. 50% default</p>
+              </div>
+            </div>
+            <div class="svg-box tall" id="chart-overview-curve"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Tall Card: Donut + Breakdown -->
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Active Customers by Risk Tier &amp; Hotspot</h2>
+              <p class="card-sub">5,174 active customers scored out-of-fold</p>
+            </div>
+          </div>
+          <div class="donut-tall">
+            <div id="chart-risk-donut" style="width:270px;height:270px;"></div>
+            <div class="donut-center">
+              <div class="big" id="donut-total">5,174</div>
+              <div class="small">Active Base</div>
+            </div>
+          </div>
+          <div class="tier-list" id="tier-legend"></div>
+        </div>
+        <div style="margin-top:0.85rem;">
+          <div class="card-title" style="font-size:0.82rem;margin-bottom:0.45rem;">Top Risk Segment Hotspots</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th>N</th>
+                  <th>Churn</th>
+                </tr>
+              </thead>
+              <tbody id="hotspot-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Executive Customer Table -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Churn Risk Top Active Customers &mdash; Causes &amp; Recommended Actions</h2>
+          <p class="card-sub">Ranked by expected net retention benefit (p &times; s &times; V &minus; C), with individual SHAP causes</p>
+        </div>
+        <button class="btn btn-plum" id="btn-view-all-calls">Open Full Call List &rarr;</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Customer ID</th>
+              <th>Contract &amp; Tenure</th>
+              <th>Monthly Bill</th>
+              <th>Churn Probability</th>
+              <th>Risk Tier</th>
+              <th>Causes (SHAP Drivers)</th>
+              <th>Exp. Net Benefit</th>
+              <th>Recommendation</th>
+            </tr>
+          </thead>
+          <tbody id="preview-call-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: COST-THRESHOLD SIMULATOR -->
+  <section id="tab-simulator" class="tab-panel">
+    <div class="sim-layout">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Business Cost Parameters</h2>
+            <p class="card-sub">Recalculate threshold &amp; net payoff live</p>
+          </div>
+          <button class="btn" id="btn-reset-sim">Reset</button>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top"><span>Retention Offer Cost (C)</span><span class="v" id="sim-cost-val">$25</span></div>
+          <input type="range" id="sim-cost" min="5" max="100" step="5" value="25">
+        </div>
+        <div class="slider-block">
+          <div class="slider-top"><span>Assumed Save Rate (s)</span><span class="v" id="sim-save-val">25%</span></div>
+          <input type="range" id="sim-save" min="5" max="50" step="1" value="25">
+        </div>
+        <div class="slider-block">
+          <div class="slider-top"><span>Gross Margin</span><span class="v" id="sim-margin-val">50%</span></div>
+          <input type="range" id="sim-margin" min="20" max="80" step="5" value="50">
+        </div>
+        <div class="slider-block">
+          <div class="slider-top"><span>Decision Probability Cutoff</span><span class="v" id="sim-thr-val">24%</span></div>
+          <input type="range" id="sim-thr" min="5" max="80" step="1" value="24">
+        </div>
+
+        <div class="tier-list" style="margin-top:0.8rem;">
+          <div class="tier-item"><span>Net / 1,000</span><strong id="sim-nb-1k" style="color:var(--plum)">$13,891</strong></div>
+          <div class="tier-item"><span>Contacted</span><strong id="sim-contacted">44%</strong></div>
+          <div class="tier-item"><span>Precision</span><strong id="sim-precision">50%</strong></div>
+          <div class="tier-item"><span>Recall</span><strong id="sim-recall">83%</strong></div>
+        </div>
+        <p class="card-sub" style="margin-top:0.8rem;">
+          Break-even save rate at current offer cost: <strong id="sim-breakeven">4.3%</strong>.
+        </p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0.95rem;">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Net Benefit vs. Probability Threshold</h2>
+              <p class="card-sub">Live simulation across 7,043 out-of-fold scored customers</p>
+            </div>
+          </div>
+          <div class="svg-box" id="chart-threshold-curve"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Targeting Strategy Comparison (Held-Out Test Set)</h2>
+              <p class="card-sub">Baseline assumptions ($25 offer, 25% save rate, 50% margin, 12 mo)</p>
+            </div>
+          </div>
+          <div class="svg-box" id="chart-strategy"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="whatif-banner" aria-label="Macro churn reduction scenario">
+      <h3>Macro Scenario: Cut Overall Churn Rate by <span id="whatif-slider-value">5 pts</span></h3>
+      <p>Gross annual revenue impact using the average monthly spend of churned customers (before offer costs; see simulator above for net ML economics).</p>
+      <div class="whatif-grid">
+        <div>
+          <input type="range" id="whatif-slider" min="0" max="10" step="1" value="5" aria-label="Churn reduction in percentage points">
+        </div>
+        <div class="whatif-box">
+          <div class="wb-v" id="whatif-customers-saved">352</div>
+          <div class="wb-l">Customers retained per year</div>
+        </div>
+        <div class="whatif-box">
+          <div class="wb-v" id="whatif-revenue-saved">$314,574</div>
+          <div class="wb-l">Gross annual revenue retained</div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- TAB 3: RETENTION CALL LIST EXPLORER -->
+  <section id="tab-calllist" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Actionable Retention Call List Explorer</h2>
+          <p class="card-sub">Top 250 active customers sorted by expected net benefit (full 1,438-row list in <code>outputs/ml/tables/retention_call_list.csv</code>)</p>
+        </div>
+        <button class="btn btn-plum" id="btn-export-csv">Export Filtered CSV</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-controls">
+          <input type="text" class="input" id="cl-search" placeholder="Search Customer ID or SHAP cause..." style="min-width:240px;">
+          <select class="select" id="cl-tier">
+            <option value="All">All Tiers</option>
+            <option value="High">High Risk (&ge; 50%)</option>
+            <option value="Medium">Medium Risk (24%&ndash;50%)</option>
+          </select>
+          <select class="select" id="cl-contract">
+            <option value="All">All Contracts</option>
+            <option value="Month-to-month">Month-to-month</option>
+            <option value="One year">One year</option>
+            <option value="Two year">Two year</option>
+          </select>
+          <select class="select" id="cl-sort">
+            <option value="net_benefit">Sort: Expected Net Benefit</option>
+            <option value="prob">Sort: Churn Probability</option>
+            <option value="monthly">Sort: Monthly Charges</option>
+            <option value="tenure">Sort: Shortest Tenure</option>
+          </select>
+        </div>
+        <div class="card-sub" id="cl-count-label">Showing 250 customers</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Customer ID</th>
+              <th>Contract</th>
+              <th>Tenure</th>
+              <th>Monthly Bill</th>
+              <th>Churn Probability</th>
+              <th>Tier</th>
+              <th>Top 3 Risk Drivers (SHAP)</th>
+              <th>Protective Factor</th>
+              <th>Exp. Net Benefit</th>
+              <th>Recommended Action</th>
+            </tr>
+          </thead>
+          <tbody id="full-call-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>Customer Churn Prediction &amp; Retention Strategy &middot; IBM Telco Customer Churn (7,043 customers).</div>
+  <div>
+    <a href="../../README.md">README</a> &middot;
+    <a href="../../reports/business_summary.pdf">1-Page PDF Summary</a> &middot;
+    <a href="../../reports/model_card.md">Model Card</a> &middot;
+    <a href="../../reports/retention_playbook.md">Retention Playbook</a>
+  </div>
+</footer>
+<div id="svg-tooltip" class="svg-tooltip"></div>
+
+<script>
+const DATA = __DASHBOARD_DATA__;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fmtCurrency(n) {
+  const sign = n < 0 ? '-' : '';
+  return sign + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+}
+
+const tipEl = document.getElementById('svg-tooltip');
+function bindTip(el, text) {
+  el.addEventListener('mouseenter', e => {
+    tipEl.textContent = text;
+    tipEl.style.opacity = '1';
+    tipEl.style.left = (e.clientX + 12) + 'px';
+    tipEl.style.top = (e.clientY - 28) + 'px';
+  });
+  el.addEventListener('mousemove', e => {
+    tipEl.style.left = (e.clientX + 12) + 'px';
+    tipEl.style.top = (e.clientY - 28) + 'px';
+  });
+  el.addEventListener('mouseleave', () => { tipEl.style.opacity = '0'; });
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// --- Zero-Dependency SVG Charts (Plum + Steel-Teal + Traffic-Light Palette) ---
+function drawBarChart(containerId, opts) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap) return;
+  const labels = opts.labels || [];
+  const values = opts.values || [];
+  const colors = opts.colors || values.map(() => '#7A2360');
+  const horizontal = !!opts.horizontal;
+  const fmt = opts.fmt || (v => v.toFixed(1) + '%');
+  const W = opts.width || 460;
+  const H = opts.height || 215;
+  if (!labels.length) { wrap.innerHTML = ''; return; }
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  if (horizontal) {
+    const padL = opts.padL || 135, padR = 56, padT = 10, padB = 24;
+    const cw = W - padL - padR, ch = H - padT - padB;
+    const minV = Math.min(0, ...values), maxV = Math.max(0, opts.maxVal || Math.max(...values) * 1.18);
+    const span = (maxV - minV) || 1;
+    const x0 = padL + ((0 - minV) / span) * cw;
+    for (let i = 0; i <= 4; i++) {
+      const gv = minV + (span * i) / 4;
+      const gx = padL + (i / 4) * cw;
+      svg += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + ch}" stroke="#ECEFF3"/>`;
+      svg += `<text x="${gx}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#6E7681">${esc(opts.axisFmt ? opts.axisFmt(gv) : fmt(gv))}</text>`;
+    }
+    svg += `<line x1="${x0}" y1="${padT}" x2="${x0}" y2="${padT + ch}" stroke="#AEB5BF" stroke-width="1"/>`;
+    const rowH = ch / labels.length;
+    const barH = Math.min(18, rowH * 0.56);
+    labels.forEach((lbl, idx) => {
+      const v = values[idx];
+      const cy = padT + idx * rowH + rowH / 2;
+      const y = cy - barH / 2;
+      const vx = padL + ((v - minV) / span) * cw;
+      const bx = Math.min(x0, vx), bw = Math.max(2, Math.abs(vx - x0));
+      const shortLbl = lbl.length > 23 ? lbl.slice(0, 21) + '..' : lbl;
+      svg += `<text x="${padL - 8}" y="${cy + 3.5}" text-anchor="end" font-size="10.5" fill="#374151">${esc(shortLbl)}</text>`;
+      svg += `<rect class="svg-bar" data-idx="${idx}" x="${bx}" y="${y}" width="${bw}" height="${barH}" rx="2" fill="${colors[idx]}" style="cursor:pointer"/>`;
+      const tx = v >= 0 ? bx + bw + 5 : bx - 5;
+      svg += `<text x="${tx}" y="${cy + 3.5}" text-anchor="${v >= 0 ? 'start' : 'end'}" font-size="10.5" font-weight="600" fill="#2C3036">${esc(fmt(v))}</text>`;
+    });
+  } else {
+    const padL = 38, padR = 12, padT = 18, padB = 38;
+    const cw = W - padL - padR, ch = H - padT - padB;
+    const maxV = opts.maxVal || Math.max(10, ...values) * 1.2;
+    for (let i = 0; i <= 4; i++) {
+      const gv = (maxV * i) / 4;
+      const gy = padT + ch - (i / 4) * ch;
+      svg += `<line x1="${padL}" y1="${gy}" x2="${padL + cw}" y2="${gy}" stroke="#ECEFF3"/>`;
+      svg += `<text x="${padL - 5}" y="${gy + 3.5}" text-anchor="end" font-size="10" fill="#6E7681">${gv.toFixed(0)}%</text>`;
+    }
+    const colW = cw / labels.length;
+    const barW = Math.min(34, colW * 0.48);
+    labels.forEach((lbl, idx) => {
+      const v = values[idx];
+      const cx = padL + idx * colW + colW / 2;
+      const bh = Math.max(2, (v / maxV) * ch);
+      const by = padT + ch - bh;
+      const shortLbl = lbl.length > 14 ? lbl.slice(0, 13) + '..' : lbl;
+      svg += `<rect class="svg-bar" data-idx="${idx}" x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" rx="2" fill="${colors[idx]}" style="cursor:pointer"/>`;
+      svg += `<text x="${cx}" y="${by - 5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2C3036">${esc(fmt(v))}</text>`;
+      svg += `<text x="${cx}" y="${padT + ch + 16}" text-anchor="middle" font-size="10.5" fill="#374151">${esc(shortLbl)}</text>`;
+    });
+  }
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+  wrap.querySelectorAll('.svg-bar').forEach(el => {
+    const i = Number(el.dataset.idx);
+    bindTip(el, `${labels[i]}: ${fmt(values[i])}${opts.tipSuffix || ''}`);
+  });
+}
+
+function drawTrafficGauge(containerId, valuePct, invertGood) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap) return;
+  const cx = 95, cy = 96, r = 68, sw = 18;
+  // Zones: red (180..120), amber (120..60), green (60..0) — or green left / red right if invertGood=false
+  const arc = (a1, a2, col) => {
+    const rad = d => (Math.PI * d) / 180;
+    const x1 = cx + r * Math.cos(rad(a1)), y1 = cy - r * Math.sin(rad(a1));
+    const x2 = cx + r * Math.cos(rad(a2)), y2 = cy - r * Math.sin(rad(a2));
+    return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw}"/>`;
+  };
+  const colors = invertGood ? ['#149A4B', '#F4B400', '#E53935'] : ['#E53935', '#F4B400', '#149A4B'];
+  const clamped = Math.max(0, Math.min(100, valuePct));
+  const ang = (180 - (clamped / 100) * 180) * (Math.PI / 180);
+  const nx = cx + (r - 12) * Math.cos(ang);
+  const ny = cy - (r - 12) * Math.sin(ang);
+  wrap.innerHTML = `
+    <svg viewBox="0 0 190 120">
+      ${arc(180, 120, colors[0])}
+      ${arc(120, 60, colors[1])}
+      ${arc(60, 0, colors[2])}
+      <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#2C3036" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="5.5" fill="#FFFFFF" stroke="#2C3036" stroke-width="2.5"/>
+      <text x="${cx - r - 12}" y="${cy + 3}" font-size="9" fill="#6E7681">0</text>
+      <text x="${cx + r + 8}" y="${cy + 3}" font-size="9" fill="#6E7681">100</text>
+    </svg>
+  `;
+}
+
+function drawDonutChart(containerId, segments) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap) return;
+  const total = segments.reduce((s, x) => s + x.value, 0) || 1;
+  const cx = 135, cy = 135, r = 96, sw = 34;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  let svg = `<svg viewBox="0 0 270 270">`;
+  segments.forEach((seg, idx) => {
+    const frac = seg.value / total;
+    const len = Math.max(0, frac * circ - 2);
+    svg += `<circle class="svg-seg" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="${sw}" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" style="cursor:pointer"/>`;
+    offset += frac * circ;
+  });
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+  wrap.querySelectorAll('.svg-seg').forEach(el => {
+    const s = segments[Number(el.dataset.idx)];
+    const pct = ((s.value / total) * 100).toFixed(1);
+    bindTip(el, `${s.label}: ${s.value.toLocaleString('en-US')} (${pct}%)`);
+  });
+}
+
+function drawPlumLineCurve(containerId, pts, curPct, bestPct) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap || !pts.length) return;
+  const W = 520, H = 225, padL = 56, padR = 18, padT = 18, padB = 34;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const vals = pts.map(p => p.v);
+  const minV = Math.min(0, ...vals), maxV = Math.max(1000, ...vals) * 1.14;
+  const span = (maxV - minV) || 1;
+  const xAt = t => padL + ((t - 5) / 75) * cw;
+  const yAt = v => padT + ch - ((v - minV) / span) * ch;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  const zx1 = xAt(20), zx2 = xAt(32);
+  svg += `<rect x="${zx1}" y="${padT}" width="${zx2 - zx1}" height="${ch}" fill="#1D6FA5" opacity="0.10"/>`;
+
+  for (let i = 0; i <= 4; i++) {
+    const gv = minV + (span * i) / 4;
+    const gy = yAt(gv);
+    svg += `<line x1="${padL}" y1="${gy}" x2="${padL + cw}" y2="${gy}" stroke="#ECEFF3"/>`;
+    svg += `<text x="${padL - 7}" y="${gy + 3.5}" text-anchor="end" font-size="10" fill="#6E7681">${esc(fmtCurrency(gv))}</text>`;
+  }
+  [10, 24, 40, 50, 65, 80].forEach(t => {
+    svg += `<text x="${xAt(t)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#6E7681">${t}%</text>`;
+  });
+
+  const x50 = xAt(50);
+  svg += `<line x1="${x50}" y1="${padT}" x2="${x50}" y2="${padT + ch}" stroke="#E53935" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+  svg += `<text x="${x50 + 4}" y="${padT + 12}" font-size="9.5" font-weight="600" fill="#E53935">0.50 default</text>`;
+
+  const linePts = pts.map(p => `${xAt(p.t).toFixed(1)},${yAt(p.v).toFixed(1)}`).join(' ');
+  svg += `<polyline points="${linePts}" fill="none" stroke="#7A2360" stroke-width="2.4" stroke-linejoin="round"/>`;
+
+  pts.forEach((p, idx) => {
+    const px = xAt(p.t), py = yAt(p.v);
+    const isCur = Math.abs(p.t - curPct) <= 1;
+    const isBest = p.t === bestPct;
+    const showDot = isCur || isBest || idx % 4 === 0;
+    const r = isCur ? 5.5 : (isBest ? 5 : 3.2);
+    const fill = isCur ? '#0E4D64' : (isBest ? '#149A4B' : (showDot ? '#7A2360' : 'transparent'));
+    svg += `<circle class="svg-pt" data-idx="${idx}" cx="${px}" cy="${py}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="${showDot ? 1.3 : 0}" style="cursor:pointer"/>`;
+  });
+  svg += `<text x="${padL + cw / 2}" y="${H - 1}" text-anchor="middle" font-size="10" fill="#6E7681">Decision Cutoff (Peak at ${bestPct}%)</text>`;
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+  wrap.querySelectorAll('.svg-pt').forEach(el => {
+    const p = pts[Number(el.dataset.idx)];
+    bindTip(el, `Cutoff ${p.t}%: ${fmtCurrency(p.v)} / 1,000 (Recall ${p.rec.toFixed(0)}%, Precision ${p.prec.toFixed(0)}%)`);
+  });
+}
+
+// --- Populate KPIs, Tabs & Tables ------------------------------------------
+const ML = DATA.ml_summary || {};
+document.getElementById('hdr-churn').textContent = DATA.kpis.churn_rate_pct.toFixed(1) + '%';
+if (ML.net_benefit_per_1000 !== undefined) {
+  document.getElementById('hdr-cutoff').textContent = Math.round(ML.optimal_threshold * 100) + '%';
+  document.getElementById('hdr-net').textContent = fmtCurrency(ML.net_benefit_per_1000);
+  document.getElementById('nav-call-count').textContent = ML.call_list_size.toLocaleString('en-US');
+  document.getElementById('kpi-roc').textContent = ML.roc_auc.toFixed(3);
+  document.getElementById('kpi-net-1k').textContent = fmtCurrency(ML.net_benefit_per_1000);
+  document.getElementById('kpi-call-size').textContent = ML.call_list_size.toLocaleString('en-US');
+  document.getElementById('gauge-recall-val').textContent = ML.recall_at_threshold.toFixed(1) + '%';
+}
+
+function updateContractKPIs(contractKey) {
+  const prof = (DATA.contract_profiles && DATA.contract_profiles[contractKey]) || null;
+  if (!prof || contractKey === 'All') {
+    document.getElementById('kpi-customers').textContent = DATA.kpis.total_customers.toLocaleString('en-US');
+    document.getElementById('kpi-customers-sub').textContent = 'Total Customers';
+    document.getElementById('kpi-churned').textContent = DATA.kpis.churned_customers.toLocaleString('en-US');
+    document.getElementById('kpi-revenue-risk').textContent = fmtCurrency(DATA.kpis.annual_revenue_lost_to_churn);
+    document.getElementById('kpi-avg-tenure').textContent = DATA.kpis.avg_tenure_months_all.toFixed(1) + ' mo';
+    document.getElementById('kpi-avg-monthly').textContent = 'Avg Tenure ($' + DATA.kpis.avg_monthly_charge_all.toFixed(2) + '/mo)';
+    document.getElementById('gauge-churn-val').textContent = DATA.kpis.churn_rate_pct.toFixed(1) + '%';
+    document.getElementById('gauge-churn-sub').textContent = 'All contracts';
+    drawTrafficGauge('gauge-churn', DATA.kpis.churn_rate_pct, true);
+    return;
+  }
+  document.getElementById('kpi-customers').textContent = prof.customers.toLocaleString('en-US');
+  document.getElementById('kpi-customers-sub').textContent = contractKey + ' Slice';
+  document.getElementById('kpi-churned').textContent = prof.churned.toLocaleString('en-US');
+  document.getElementById('kpi-revenue-risk').textContent = fmtCurrency(prof.annual_revenue_lost);
+  document.getElementById('kpi-avg-tenure').textContent = prof.avg_tenure.toFixed(1) + ' mo';
+  document.getElementById('kpi-avg-monthly').textContent = 'Avg Tenure ($' + prof.avg_monthly.toFixed(2) + '/mo)';
+  document.getElementById('gauge-churn-val').textContent = prof.churn_rate_pct.toFixed(1) + '%';
+  document.getElementById('gauge-churn-sub').textContent = contractKey;
+  drawTrafficGauge('gauge-churn', prof.churn_rate_pct, true);
+}
+updateContractKPIs('All');
+drawTrafficGauge('gauge-recall', ML.recall_at_threshold || 83.4, false);
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-' + name);
+  });
+  document.getElementById('contract-filter-bar').style.display = name === 'overview' ? 'flex' : 'none';
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.getElementById('btn-view-all-calls').addEventListener('click', () => switchTab('calllist'));
+
+document.querySelectorAll('#contract-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#contract-chips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    updateContractKPIs(c.dataset.contract);
+  });
+});
+
+// Segment Bar Chart
+const dimConfigs = {
+  contract: { title: 'Churn Rate by Contract', data: DATA.churn_by_contract, horizontal: false },
+  tenure: { title: 'Churn Rate by Tenure Bucket', data: DATA.churn_by_tenure_bucket, horizontal: false },
+  payment: { title: 'Churn Rate by Payment Method', data: DATA.churn_by_payment_method, horizontal: true },
+  internet: { title: 'Churn Rate by Internet Service', data: DATA.churn_by_internet, horizontal: false },
+  support: { title: 'Churn Rate by Support Coverage', data: DATA.churn_by_support, horizontal: true }
+};
+
+function renderSegmentChart(dimKey) {
+  const cfg = dimConfigs[dimKey];
+  if (!cfg || !cfg.data) return;
+  document.getElementById('segment-chart-title').textContent = cfg.title;
+  drawBarChart('chart-segment', {
+    labels: cfg.data.labels,
+    values: cfg.data.values,
+    colors: cfg.data.values.map(() => '#7A2360'),
+    horizontal: cfg.horizontal,
+    height: 215,
+    maxVal: 55,
+    padL: 155,
+    fmt: v => v.toFixed(1) + '%',
+    tipSuffix: ' churn rate'
+  });
+}
+renderSegmentChart('contract');
+document.querySelectorAll('#dim-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#dim-chips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    renderSegmentChart(c.dataset.dim);
+  });
+});
+
+// Driver Bar Chart (SHAP / LogReg / Revenue Lost)
+function renderDriverChart(mode) {
+  if (mode === 'shap' && DATA.shap_top_features && DATA.shap_top_features.length) {
+    document.getElementById('driver-chart-title').textContent = 'Top Churn Drivers (SHAP Share)';
+    drawBarChart('chart-drivers', {
+      labels: DATA.shap_top_features.slice(0, 6).map(d => d.label),
+      values: DATA.shap_top_features.slice(0, 6).map(d => d.share_pct),
+      colors: DATA.shap_top_features.slice(0, 6).map(() => '#7A2360'),
+      horizontal: true,
+      height: 235,
+      padL: 145,
+      fmt: v => v.toFixed(1) + '%',
+      tipSuffix: ' of signal'
+    });
+  } else if (mode === 'revlost' && DATA.revenue_lost_by_contract) {
+    document.getElementById('driver-chart-title').textContent = 'Annualized Revenue Lost by Contract';
+    drawBarChart('chart-drivers', {
+      labels: DATA.revenue_lost_by_contract.labels,
+      values: DATA.revenue_lost_by_contract.values,
+      colors: ['#7A2360', '#1D6FA5', '#7EC8F2'],
+      horizontal: true,
+      height: 235,
+      padL: 120,
+      fmt: v => fmtCurrency(v),
+      axisFmt: v => '$' + (v / 1000).toFixed(0) + 'K',
+      tipSuffix: ' / yr lost'
+    });
+  } else {
+    document.getElementById('driver-chart-title').textContent = 'Top Drivers (Logistic Coefficients)';
+    const vals = DATA.top_drivers.slice(0, 7).map(d => d.coefficient);
+    drawBarChart('chart-drivers', {
+      labels: DATA.top_drivers.slice(0, 7).map(d => d.feature),
+      values: vals,
+      colors: vals.map(v => v > 0 ? '#7A2360' : '#1D6FA5'),
+      horizontal: true,
+      height: 235,
+      padL: 155,
+      fmt: v => (v > 0 ? '+' : '') + v.toFixed(2),
+      tipSuffix: ' log-odds coef'
+    });
+  }
+}
+renderDriverChart('shap');
+document.querySelectorAll('#driver-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#driver-chips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    renderDriverChart(c.dataset.driver);
+  });
+});
+
+// Overview Threshold Line Chart
+if (DATA.threshold_curve && DATA.threshold_curve.length) {
+  const ovPts = DATA.threshold_curve
+    .filter((_, i) => i % 2 === 0)
+    .filter(p => p.t >= 0.05 && p.t <= 0.80)
+    .map(p => ({ t: Math.round(p.t * 100), v: p.nb, prec: p.prec, rec: p.rec }));
+  drawPlumLineCurve('chart-overview-curve', ovPts, 24, 24);
+}
+
+// Active Risk Tiers Donut (Deep Teal -> Sky Blue palette from reference image)
+const activeTiers = (DATA.risk_tiers && DATA.risk_tiers.active) || { High: 0, Medium: 0, Low: 0 };
+const totalActive = (activeTiers.High || 0) + (activeTiers.Medium || 0) + (activeTiers.Low || 0);
+document.getElementById('donut-total').textContent = totalActive.toLocaleString('en-US');
+drawDonutChart('chart-risk-donut', [
+  { label: 'High Risk (>=50%)', value: activeTiers.High || 0, color: '#0E4D64' },
+  { label: 'Medium Risk (24-50%)', value: activeTiers.Medium || 0, color: '#1D6FA5' },
+  { label: 'Low Risk (<24%)', value: activeTiers.Low || 0, color: '#7EC8F2' }
+]);
+document.getElementById('tier-legend').innerHTML = [
+  { name: 'High (>=50%)', val: activeTiers.High || 0, color: '#0E4D64' },
+  { name: 'Medium (24-50%)', val: activeTiers.Medium || 0, color: '#1D6FA5' },
+  { name: 'Low (<24%)', val: activeTiers.Low || 0, color: '#7EC8F2' },
+  { name: 'Call List', val: ML.call_list_size || 0, color: '#7A2360' }
+].map(x => `<div class="tier-item"><span><span class="tier-dot" style="background:${x.color}"></span>${x.name}</span><strong>${x.val.toLocaleString('en-US')}</strong></div>`).join('');
+
+// Hotspot Table
+if (DATA.segment_hotspots) {
+  document.getElementById('hotspot-tbody').innerHTML = DATA.segment_hotspots.slice(0, 4).map(s => `
+    <tr>
+      <td><strong>${s.contract}</strong> &middot; ${s.payment} &middot; ${s.tenure}</td>
+      <td>${s.customers.toLocaleString('en-US')}</td>
+      <td><span class="badge ${s.churn_rate_pct >= 50 ? 'badge-high' : 'badge-med'}">${s.churn_rate_pct.toFixed(1)}%</span></td>
+    </tr>
+  `).join('');
+}
+
+// Customer Tables
+function rowHtml(r, idx, fullMode) {
+  const tierCls = r.tier === 'High' ? 'badge-high' : (r.tier === 'Medium' ? 'badge-med' : 'badge-low');
+  const barColor = r.prob >= 50 ? '#7A2360' : (r.prob >= 24 ? '#1D6FA5' : '#149A4B');
+  const driversHtml = r.drivers.map(d => `<span class="driver-pill">${d}</span>`).join('');
+  if (!fullMode) {
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${r.id}</strong></td>
+        <td>${r.contract} <span style="color:#6E7681">(${r.tenure} mo)</span></td>
+        <td>$${r.monthly.toFixed(2)}</td>
+        <td class="prob-cell">
+          <div class="prob-row">
+            <div class="prob-bar-bg"><div class="prob-bar-fill" style="width:${r.prob}%;background:${barColor}"></div></div>
+            <strong>${r.prob.toFixed(1)}%</strong>
+          </div>
+        </td>
+        <td><span class="badge ${tierCls}">${r.tier}</span></td>
+        <td>${driversHtml}</td>
+        <td style="color:#0E7A3C;font-weight:700">+${fmtCurrency(r.net_benefit)}</td>
+        <td><span class="action-pill">${r.action}</span></td>
+      </tr>
+    `;
+  }
+  return `
+    <tr>
+      <td>${idx + 1}</td>
+      <td><strong>${r.id}</strong></td>
+      <td>${r.contract}</td>
+      <td>${r.tenure} mo</td>
+      <td>$${r.monthly.toFixed(2)}</td>
+      <td class="prob-cell">
+        <div class="prob-row">
+          <div class="prob-bar-bg"><div class="prob-bar-fill" style="width:${r.prob}%;background:${barColor}"></div></div>
+          <strong>${r.prob.toFixed(1)}%</strong>
+        </div>
+      </td>
+      <td><span class="badge ${tierCls}">${r.tier}</span></td>
+      <td>${driversHtml}</td>
+      <td><span class="driver-pill" style="background:#ECFDF3;border-color:#A7F3D0;color:#0E7A3C">${r.protective}</span></td>
+      <td style="color:#0E7A3C;font-weight:700">+${fmtCurrency(r.net_benefit)}</td>
+      <td><span class="action-pill">${r.action}</span></td>
+    </tr>
+  `;
+}
+
+const allCalls = DATA.call_list || [];
+document.getElementById('preview-call-tbody').innerHTML = allCalls.slice(0, 10).map((r, i) => rowHtml(r, i, false)).join('');
+
+let filteredCalls = allCalls.slice();
+function applyCallFilters() {
+  const q = document.getElementById('cl-search').value.trim().toLowerCase();
+  const tier = document.getElementById('cl-tier').value;
+  const contract = document.getElementById('cl-contract').value;
+  const sortBy = document.getElementById('cl-sort').value;
+  filteredCalls = allCalls.filter(r => {
+    if (tier !== 'All' && r.tier !== tier) return false;
+    if (contract !== 'All' && r.contract !== contract) return false;
+    if (q) {
+      const hay = (r.id + ' ' + r.drivers.join(' ') + ' ' + r.action).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  filteredCalls.sort((a, b) => sortBy === 'tenure' ? a.tenure - b.tenure : b[sortBy] - a[sortBy]);
+  document.getElementById('cl-count-label').textContent = `Showing ${filteredCalls.length} of ${allCalls.length} top active customers`;
+  document.getElementById('full-call-tbody').innerHTML = filteredCalls.map((r, i) => rowHtml(r, i, true)).join('');
+}
+['cl-search', 'cl-tier', 'cl-contract', 'cl-sort'].forEach(id => {
+  document.getElementById(id).addEventListener('input', applyCallFilters);
+  document.getElementById(id).addEventListener('change', applyCallFilters);
+});
+applyCallFilters();
+
+document.getElementById('btn-export-csv').addEventListener('click', () => {
+  const header = ['customerID', 'contract', 'tenure_months', 'monthly_charges', 'churn_probability_pct', 'risk_tier', 'expected_net_benefit_usd', 'top_causes', 'recommended_action'];
+  const lines = [header.join(',')].concat(filteredCalls.map(r => [
+    r.id, `"${r.contract}"`, r.tenure, r.monthly, r.prob, r.tier, r.net_benefit, `"${r.drivers.join(' | ')}"`, `"${r.action}"`
+  ].join(',')));
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'retention_call_list_filtered.csv';
+  a.click();
+});
+
+// --- Tab 2: Live Cost-Threshold Simulator ----------------------------------
+function computeSimPoint(recs, thr, cost, saveRate, margin) {
+  let tp = 0, fp = 0, fn = 0, nb = 0;
+  for (let i = 0; i < recs.length; i++) {
+    const y = recs[i][0], p = recs[i][1], mc = recs[i][2];
+    if (p >= thr) {
+      if (y === 1) tp++; else fp++;
+      nb += y * saveRate * (mc * margin * 12) - cost;
+    } else if (y === 1) {
+      fn++;
+    }
+  }
+  const n = recs.length || 1;
+  const contacted = tp + fp;
+  return {
+    nb1k: (nb / n) * 1000,
+    contactedPct: (contacted / n) * 100,
+    precisionPct: contacted ? (tp / contacted) * 100 : 0,
+    recallPct: (tp + fn) ? (tp / (tp + fn)) * 100 : 0
+  };
+}
+
+function updateSimulator() {
+  const cost = parseFloat(document.getElementById('sim-cost').value);
+  const saveRate = parseFloat(document.getElementById('sim-save').value) / 100;
+  const margin = parseFloat(document.getElementById('sim-margin').value) / 100;
+  const thr = parseFloat(document.getElementById('sim-thr').value) / 100;
+
+  document.getElementById('sim-cost-val').textContent = '$' + cost;
+  document.getElementById('sim-save-val').textContent = Math.round(saveRate * 100) + '%';
+  document.getElementById('sim-margin-val').textContent = Math.round(margin * 100) + '%';
+  document.getElementById('sim-thr-val').textContent = Math.round(thr * 100) + '%';
+
+  const recs = DATA.sim_records || [];
+  if (!recs.length) return;
+  const cur = computeSimPoint(recs, thr, cost, saveRate, margin);
+  document.getElementById('sim-nb-1k').textContent = fmtCurrency(cur.nb1k);
+  document.getElementById('sim-contacted').textContent = cur.contactedPct.toFixed(0) + '%';
+  document.getElementById('sim-precision').textContent = cur.precisionPct.toFixed(0) + '%';
+  document.getElementById('sim-recall').textContent = cur.recallPct.toFixed(0) + '%';
+
+  let sumChurnedVal = 0, contactedCount = 0;
+  for (let i = 0; i < recs.length; i++) {
+    if (recs[i][1] >= thr) {
+      contactedCount++;
+      if (recs[i][0] === 1) sumChurnedVal += recs[i][2] * margin * 12;
+    }
+  }
+  const bePct = sumChurnedVal > 0 ? ((contactedCount * cost) / sumChurnedVal) * 100 : 0;
+  document.getElementById('sim-breakeven').textContent = bePct.toFixed(1) + '%';
+
+  const pts = [];
+  let bestT = 5, bestV = -1e12;
+  for (let t = 5; t <= 80; t += 2) {
+    const pt = computeSimPoint(recs, t / 100, cost, saveRate, margin);
+    pts.push({ t, v: Math.round(pt.nb1k), prec: pt.precisionPct, rec: pt.recallPct });
+    if (pt.nb1k > bestV) { bestV = pt.nb1k; bestT = t; }
+  }
+  drawPlumLineCurve('chart-threshold-curve', pts, Math.round(thr * 100), bestT);
+}
+
+['sim-cost', 'sim-save', 'sim-margin', 'sim-thr'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateSimulator);
+});
+document.getElementById('btn-reset-sim').addEventListener('click', () => {
+  document.getElementById('sim-cost').value = 25;
+  document.getElementById('sim-save').value = 25;
+  document.getElementById('sim-margin').value = 50;
+  document.getElementById('sim-thr').value = 24;
+  updateSimulator();
+});
+updateSimulator();
+
+if (DATA.strategies && DATA.strategies.length) {
+  const strats = DATA.strategies.filter(s => s.strategy !== 'Do nothing');
+  drawBarChart('chart-strategy', {
+    labels: strats.map(s => s.strategy),
+    values: strats.map(s => s.net_benefit_per_1000),
+    colors: strats.map(s =>
+      s.strategy.includes('Oracle') ? '#AEB5BF' :
+      (s.strategy.includes('value-aware') || s.strategy.includes('cost-optimal')) ? '#1D6FA5' :
+      s.strategy.includes('0.50') ? '#E53935' : '#7A2360'
+    ),
+    horizontal: true,
+    height: 225,
+    padL: 220,
+    fmt: v => fmtCurrency(v),
+    axisFmt: v => '$' + (v / 1000).toFixed(0) + 'K',
+    tipSuffix: ' / 1,000 customers'
+  });
+}
+
+// --- Phase 1 Gross What-If Slider (Exact arithmetic invariant) -------------
+const slider = document.getElementById('whatif-slider');
+const sliderValueEl = document.getElementById('whatif-slider-value');
+const customersSavedEl = document.getElementById('whatif-customers-saved');
+const revenueSavedEl = document.getElementById('whatif-revenue-saved');
+
+function updateWhatIf() {
+  const pts = parseFloat(slider.value);
+  sliderValueEl.textContent = pts.toFixed(0) + ' pts';
+  // Round only for display: rounding before multiplying drifted ~$140 from the README figure.
+  const customersSaved = DATA.total_customers * (pts / 100);
+  const revenueSaved = customersSaved * DATA.avg_monthly_charge_churned * 12;
+  customersSavedEl.textContent = Math.round(customersSaved).toLocaleString('en-US');
+  revenueSavedEl.textContent = fmtCurrency(revenueSaved);
+}
+slider.addEventListener('input', updateWhatIf);
+updateWhatIf();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+Contract,PaymentMethod,TenureBucket,customers,churned,churn_rate_pct
+Month-to-month,Electronic check,0-12 months,954,602,63.1
+Month-to-month,Electronic check,13-24 months,355,182,51.27
+Month-to-month,Bank transfer (automatic),0-12 months,208,101,48.56
+Month-to-month,Credit card (automatic),0-12 months,191,79,41.36
+Month-to-month,Electronic check,25-48 months,376,154,40.96
+Month-to-month,Mailed check,0-12 months,641,242,37.75
+Month-to-month,Electronic check,49+ months,165,56,33.94
+Month-to-month,Credit card (automatic),13-24 months,121,38,31.4
+Month-to-month,Bank transfer (automatic),25-48 months,172,52,30.23
+Month-to-month,Credit card (automatic),25-48 months,159,44,27.67

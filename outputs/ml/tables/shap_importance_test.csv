@@ -1,0 +1,16 @@
+feature,mean_abs_shap,share_of_total,label
+tenure,0.6866,0.21172,Tenure
+InternetService,0.61052,0.18826,Internet service type
+Contract,0.60782,0.18743,Contract type
+MultipleLines,0.21275,0.0656,Multiple phone lines
+PaperlessBilling,0.18249,0.05627,Paperless billing
+PaymentMethod,0.16819,0.05186,Payment method
+StreamingTV,0.15642,0.04823,Streaming TV
+TechSupport,0.14276,0.04402,Tech support add-on
+StreamingMovies,0.11362,0.03504,Streaming movies
+OnlineSecurity,0.10746,0.03314,Online security add-on
+PhoneService,0.10306,0.03178,Phone service
+Dependents,0.07307,0.02253,Has dependents
+OnlineBackup,0.05654,0.01744,Online backup add-on
+DeviceProtection,0.0176,0.00543,Device protection add-on
+Partner,0.00405,0.00125,Has partner

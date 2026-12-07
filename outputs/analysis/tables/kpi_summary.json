@@ -1,0 +1,17 @@
+{
+  "total_customers": 7043,
+  "churned_customers": 1869,
+  "retained_customers": 5174,
+  "churn_rate_pct": 26.54,
+  "retention_rate_pct": 73.46,
+  "avg_tenure_months_all": 32.4,
+  "avg_tenure_months_churned": 18.0,
+  "avg_tenure_months_retained": 37.6,
+  "avg_monthly_charge_all": 64.76,
+  "avg_monthly_charge_churned": 74.44,
+  "annual_revenue_lost_to_churn": 1669570.2,
+  "avg_revenue_per_customer_to_date_usd": 2279.73,
+  "churn_reduction_scenario_pts": 5.0,
+  "customers_saved_at_scenario_cut": 352,
+  "annual_revenue_saved_at_scenario_cut": 314574.18
+}

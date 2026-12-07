@@ -1,0 +1,17 @@
+feature_set,model,n_features,pr_auc_mean,pr_auc_sd,roc_auc_mean,roc_auc_sd,within_1sd_of_best
+A. all raw columns,Logistic regression (log-tenure baseline),19,0.66944,0.01718,0.8502,0.00511,True
+A. all raw columns,XGBoost,19,0.66507,0.01673,0.84841,0.00784,True
+B. A minus gender,Logistic regression (log-tenure baseline),18,0.67005,0.01823,0.8504,0.00571,True
+B. A minus gender,XGBoost,18,0.66496,0.01798,0.84825,0.00811,True
+C. B minus TotalCharges,Logistic regression (log-tenure baseline),17,0.67048,0.01798,0.85059,0.00563,True
+C. B minus TotalCharges,XGBoost,17,0.6655,0.01804,0.84798,0.00779,True
+D. C minus MonthlyCharges,Logistic regression (log-tenure baseline),16,0.67059,0.01803,0.85069,0.00566,True
+D. C minus MonthlyCharges,XGBoost,16,0.66561,0.01962,0.84923,0.00741,True
+E. C + 5 engineered features,Logistic regression (log-tenure baseline),22,0.67051,0.01896,0.85041,0.00579,True
+E. C + 5 engineered features,XGBoost,22,0.66397,0.01816,0.84701,0.00755,True
+F. D + 5 engineered features,Logistic regression (log-tenure baseline),21,0.67046,0.01902,0.85048,0.00582,True
+F. D + 5 engineered features,XGBoost,21,0.66465,0.01878,0.84845,0.00728,True
+G. C + engineered + billing-history charge/month,Logistic regression (log-tenure baseline),23,0.67075,0.01899,0.85033,0.00576,True
+G. C + engineered + billing-history charge/month,XGBoost,23,0.66336,0.01741,0.84754,0.00715,True
+H. D minus SeniorCitizen  [chosen: 'lean'],Logistic regression (log-tenure baseline),15,0.67084,0.01783,0.85058,0.0049,True
+H. D minus SeniorCitizen  [chosen: 'lean'],XGBoost,15,0.6669,0.01883,0.84913,0.00721,True

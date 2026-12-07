@@ -1,0 +1,4 @@
+[tool.pyrefly]
+preset = "basic"
+search-path = ["src"]
+fallback-python-interpreter-name = "python"

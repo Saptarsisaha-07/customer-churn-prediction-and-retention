@@ -1,0 +1,17 @@
+# Exact versions verified with the full pipeline and test suite (Python 3.13.7).
+# Install with:  pip install -r requirements-lock.txt
+pandas==3.0.5
+numpy==2.5.1
+scipy==1.18.0
+scikit-learn==1.9.0
+matplotlib==3.11.1
+seaborn==0.13.2
+xgboost==3.4.1
+lightgbm==4.7.0
+shap==0.54.1
+optuna==5.1.0
+joblib==1.5.3
+reportlab==5.1.3
+streamlit==1.64.0
+plotly==6.9.0
+pytest==9.1.1

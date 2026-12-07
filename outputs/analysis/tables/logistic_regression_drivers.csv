@@ -1,0 +1,22 @@
+feature,coefficient,odds_ratio
+tenure,-0.737,0.479
+Contract_Two year,-0.587,0.556
+InternetService_Fiber optic,0.432,1.54
+InternetService_No,-0.363,0.695
+Contract_One year,-0.299,0.741
+OnlineSecurity_Yes,-0.183,0.833
+PaperlessBilling_Yes,0.181,1.199
+PaymentMethod_Electronic check,0.174,1.189
+StreamingMovies_Yes,0.163,1.177
+TechSupport_Yes,-0.154,0.858
+MultipleLines_Yes,0.134,1.143
+StreamingTV_Yes,0.122,1.13
+Dependents_Yes,-0.109,0.896
+PhoneService_Yes,-0.1,0.905
+SeniorCitizenLabel_Yes,0.071,1.074
+OnlineBackup_Yes,-0.063,0.939
+PaymentMethod_Mailed check,0.043,1.044
+gender_Male,0.012,1.013
+Partner_Yes,-0.006,0.994
+PaymentMethod_Credit card (automatic),0.004,1.004
+DeviceProtection_Yes,-0.004,0.996

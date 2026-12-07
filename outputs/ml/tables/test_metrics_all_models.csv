@@ -1,0 +1,6 @@
+model,roc_auc,pr_auc,brier,log_loss
+Logistic regression (naive baseline),0.84167,0.654,0.13742,0.41985
+Logistic regression (log-tenure baseline) [final],0.84817,0.67238,0.13462,0.41098
+Random Forest,0.84338,0.65604,0.1367,0.41666
+XGBoost,0.8498,0.67416,0.13383,0.40914
+LightGBM,0.84801,0.66708,0.13531,0.4133

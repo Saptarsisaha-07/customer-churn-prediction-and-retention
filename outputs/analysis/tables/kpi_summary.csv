@@ -1,0 +1,2 @@
+total_customers,churned_customers,retained_customers,churn_rate_pct,retention_rate_pct,avg_tenure_months_all,avg_tenure_months_churned,avg_tenure_months_retained,avg_monthly_charge_all,avg_monthly_charge_churned,annual_revenue_lost_to_churn,avg_revenue_per_customer_to_date_usd,churn_reduction_scenario_pts,customers_saved_at_scenario_cut,annual_revenue_saved_at_scenario_cut
+7043,1869,5174,26.54,73.46,32.4,18.0,37.6,64.76,74.44,1669570.2,2279.73,5.0,352,314574.18

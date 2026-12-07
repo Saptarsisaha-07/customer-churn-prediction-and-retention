@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editors / env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+*.log
+*.tmp
+
+# Derived artefacts that the pipelines regenerate (kept out of version control)
+data/processed/*.db
+outputs/ml/cache/

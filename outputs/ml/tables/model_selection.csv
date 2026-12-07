@@ -1,0 +1,5 @@
+model,mean_pr_auc,vs_baseline_mean_diff,paired_se,folds_better_than_baseline
+Logistic regression (log-tenure baseline),0.67075,0,0,0/15
+Random Forest,0.66439,-0.00637,0.00216,4/15
+XGBoost,0.66739,-0.00336,0.0014,3/15
+LightGBM,0.6667,-0.00405,0.00157,4/15

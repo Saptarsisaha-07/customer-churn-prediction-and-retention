@@ -1,0 +1,5 @@
+model,n_trials,best_cv_pr_auc,search_seconds,best_params
+Logistic regression (log-tenure baseline),25,0.671952,29.34,"{""C"": 0.9846738873614566}"
+Random Forest,12,0.6644,51.28,"{""max_depth"": 11, ""max_features"": 0.530213962167068, ""min_samples_leaf"": 31, ""n_estimators"": 200}"
+XGBoost,50,0.667479,103.12,"{""colsample_bytree"": 0.8657778486286478, ""gamma"": 3.2726970666187096, ""learning_rate"": 0.06484310128596268, ""max_depth"": 2, ""min_child_weight"": 11, ""n_estimators"": 400, ""reg_alpha"": 0.05602996546855281, ""reg_lambda"": 0.09711159546010621, ""subsample"": 0.5111227256683077}"
+LightGBM,50,0.665621,93.13,"{""colsample_bytree"": 0.7871278691780312, ""learning_rate"": 0.045934084400306274, ""min_child_samples"": 48, ""min_split_gain"": 0.9885242670748784, ""n_estimators"": 200, ""num_leaves"": 21, ""reg_alpha"": 2.1927318640025297, ""reg_lambda"": 7.144219362301347, ""subsample"": 0.6093074153333085}"

@@ -1,0 +1,7 @@
+model_minus,diff_per_1000,ci_low,ci_high,prob_a_better
+Do nothing,13891.5,11744.7,16172.8,1
+Contact everyone,9294.22,8013.76,10555.9,1
+Rule: all month-to-month customers,2472.53,1750.25,3197.68,1
+Rule: month-to-month + electronic check,4694.29,3329.37,6172.76,1
+Rule: month-to-month + first-year tenure,6658.06,5048.17,8328.02,1
+Model @ default 0.50 threshold,2823.83,1528.22,4269.61,1

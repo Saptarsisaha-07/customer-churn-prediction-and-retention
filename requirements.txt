@@ -1,0 +1,23 @@
+# Core (analysis + ML).  Verified on Python 3.12 and Python 3.13.7 (exact tested pins in requirements-lock.txt).
+# The lower bounds below were tested too: pandas 2.2.3, numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.2,
+# matplotlib 3.8.4, seaborn 0.13.2, xgboost 2.0.3, lightgbm 4.0.0, shap 0.46.0, optuna 3.5.0, joblib 1.3.2.
+pandas>=2.2,<4
+numpy>=1.26,<3
+scipy>=1.11,<2
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4
+seaborn>=0.13,<0.14
+xgboost>=2.0,<4
+lightgbm>=4.0,<5
+shap>=0.46,<1
+optuna>=3.5,<6
+joblib>=1.3,<2
+
+# Reports + interactive dashboard + tests
+reportlab>=4.0,<6
+streamlit>=1.35,<2
+plotly>=5.20,<7
+pytest>=8,<10
+
+# Optional: to open / re-run the notebook interactively
+#   pip install jupyterlab

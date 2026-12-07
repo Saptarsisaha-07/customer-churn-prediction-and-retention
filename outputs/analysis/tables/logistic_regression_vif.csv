@@ -1,0 +1,22 @@
+feature,r_squared_on_others,vif
+tenure,0.641,2.79
+InternetService_No,0.6295,2.7
+Contract_Two year,0.6174,2.61
+InternetService_Fiber optic,0.5016,2.01
+PaymentMethod_Electronic check,0.4934,1.97
+PaymentMethod_Mailed check,0.4568,1.84
+StreamingMovies_Yes,0.388,1.63
+StreamingTV_Yes,0.385,1.63
+Contract_One year,0.3835,1.62
+PaymentMethod_Credit card (automatic),0.3591,1.56
+TechSupport_Yes,0.3253,1.48
+DeviceProtection_Yes,0.3248,1.48
+Partner_Yes,0.3161,1.46
+MultipleLines_Yes,0.2965,1.42
+OnlineSecurity_Yes,0.2937,1.42
+Dependents_Yes,0.2773,1.38
+OnlineBackup_Yes,0.2756,1.38
+PhoneService_Yes,0.2618,1.35
+PaperlessBilling_Yes,0.1728,1.21
+SeniorCitizenLabel_Yes,0.1329,1.15
+gender_Male,0.0018,1.0

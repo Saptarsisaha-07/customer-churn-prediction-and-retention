@@ -1,0 +1,10 @@
+strategy,n_contacted,share_contacted,precision,recall,net_benefit,net_benefit_per_1000,pct_of_oracle,net_benefit_ci_low,net_benefit_ci_high
+Do nothing,0,0,,0,0,0,0,0,0
+Contact everyone,1409,1,0.2654,1,6477.55,4597.27,0.2002,1796.77,7320.3
+Rule: all month-to-month customers,780,0.5536,0.4218,0.8797,16089.3,11418.9,0.4973,9094.92,13682.3
+Rule: month-to-month + electronic check,388,0.2754,0.518,0.5374,12958.9,9197.2,0.4006,7402.94,10993.4
+Rule: month-to-month + first-year tenure,408,0.2896,0.5,0.5455,10191.9,7233.43,0.315,5610.34,8867.43
+Model @ default 0.50 threshold,293,0.2079,0.6519,0.5107,15594.3,11067.7,0.482,9242.4,12892.3
+Model @ cost-optimal threshold (0.24),619,0.4393,0.504,0.8342,19573.1,13891.5,0.605,11642,16209.1
+"Model, value-aware (per-customer break-even)",573,0.4067,0.5044,0.7727,20819.5,14776.1,0.6435,12360.9,17026.2
+Oracle (contact exactly the churners),374,0.2654,1,1,32352.5,22961.4,1,20729.9,25185.6

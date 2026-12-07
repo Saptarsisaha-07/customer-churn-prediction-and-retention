@@ -1,0 +1,10 @@
+check,value
+R^2 of MonthlyCharges explained by the service columns,0.9988
+VIF of MonthlyCharges when included,862.66
+VIF of fibre-optic dummy when MonthlyCharges is included,148.26
+Max VIF of any retained feature (MonthlyCharges excluded),2.79
+Test ROC-AUC with MonthlyCharges,0.844
+Test ROC-AUC without MonthlyCharges,0.844
+Fibre-optic coefficient with MonthlyCharges,0.7691
+Fibre-optic coefficient without MonthlyCharges,0.4318
+MonthlyCharges coefficient when included,-0.8173

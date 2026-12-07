@@ -1,0 +1,4 @@
+variant,brier,log_loss,ece
+as trained (raw probabilities),0.13287,0.41084,0.01224
++ sigmoid calibration,0.13273,0.41044,0.01002
++ isotonic calibration,0.13271,0.41613,0.01089

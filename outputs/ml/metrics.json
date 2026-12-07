@@ -1,0 +1,931 @@
+{
+  "quick_mode": false,
+  "assumptions": {
+    "offer_cost": 25.0,
+    "save_rate": 0.25,
+    "gross_margin": 0.5,
+    "horizon_months": 12
+  },
+  "data": {
+    "n_customers": 7043,
+    "n_churned": 1869,
+    "prevalence": 0.26537,
+    "n_train": 5634,
+    "n_test": 1409,
+    "test_prevalence": 0.26544
+  },
+  "diagnostics": {
+    "corr_total_vs_tenure_x_monthly": 0.99956,
+    "ratio_churned": 1.00068,
+    "ratio_retained": 1.00091,
+    "best_single_feature": "tenure",
+    "best_single_feature_auc": 0.73783,
+    "shuffled_label_auc": 0.50512,
+    "duplicate_rows": 49,
+    "duplicate_share": 0.0087,
+    "r2_price_from_services": 0.99882,
+    "vif_monthly_charges": 848.48,
+    "gender_p_value": 0.25295
+  },
+  "ablation": [
+    {
+      "feature_set": "A. all raw columns",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 19,
+      "pr_auc_mean": 0.66944,
+      "pr_auc_sd": 0.01718,
+      "roc_auc_mean": 0.8502,
+      "roc_auc_sd": 0.00511,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "A. all raw columns",
+      "model": "XGBoost",
+      "n_features": 19,
+      "pr_auc_mean": 0.66507,
+      "pr_auc_sd": 0.01673,
+      "roc_auc_mean": 0.84841,
+      "roc_auc_sd": 0.00784,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "B. A minus gender",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 18,
+      "pr_auc_mean": 0.67005,
+      "pr_auc_sd": 0.01823,
+      "roc_auc_mean": 0.8504,
+      "roc_auc_sd": 0.00571,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "B. A minus gender",
+      "model": "XGBoost",
+      "n_features": 18,
+      "pr_auc_mean": 0.66496,
+      "pr_auc_sd": 0.01798,
+      "roc_auc_mean": 0.84825,
+      "roc_auc_sd": 0.00811,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "C. B minus TotalCharges",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 17,
+      "pr_auc_mean": 0.67048,
+      "pr_auc_sd": 0.01798,
+      "roc_auc_mean": 0.85059,
+      "roc_auc_sd": 0.00563,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "C. B minus TotalCharges",
+      "model": "XGBoost",
+      "n_features": 17,
+      "pr_auc_mean": 0.6655,
+      "pr_auc_sd": 0.01804,
+      "roc_auc_mean": 0.84798,
+      "roc_auc_sd": 0.00779,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "D. C minus MonthlyCharges",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 16,
+      "pr_auc_mean": 0.67059,
+      "pr_auc_sd": 0.01803,
+      "roc_auc_mean": 0.85069,
+      "roc_auc_sd": 0.00566,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "D. C minus MonthlyCharges",
+      "model": "XGBoost",
+      "n_features": 16,
+      "pr_auc_mean": 0.66561,
+      "pr_auc_sd": 0.01962,
+      "roc_auc_mean": 0.84923,
+      "roc_auc_sd": 0.00741,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "E. C + 5 engineered features",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 22,
+      "pr_auc_mean": 0.67051,
+      "pr_auc_sd": 0.01896,
+      "roc_auc_mean": 0.85041,
+      "roc_auc_sd": 0.00579,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "E. C + 5 engineered features",
+      "model": "XGBoost",
+      "n_features": 22,
+      "pr_auc_mean": 0.66397,
+      "pr_auc_sd": 0.01816,
+      "roc_auc_mean": 0.84701,
+      "roc_auc_sd": 0.00755,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "F. D + 5 engineered features",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 21,
+      "pr_auc_mean": 0.67046,
+      "pr_auc_sd": 0.01902,
+      "roc_auc_mean": 0.85048,
+      "roc_auc_sd": 0.00582,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "F. D + 5 engineered features",
+      "model": "XGBoost",
+      "n_features": 21,
+      "pr_auc_mean": 0.66465,
+      "pr_auc_sd": 0.01878,
+      "roc_auc_mean": 0.84845,
+      "roc_auc_sd": 0.00728,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "G. C + engineered + billing-history charge/month",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 23,
+      "pr_auc_mean": 0.67075,
+      "pr_auc_sd": 0.01899,
+      "roc_auc_mean": 0.85033,
+      "roc_auc_sd": 0.00576,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "G. C + engineered + billing-history charge/month",
+      "model": "XGBoost",
+      "n_features": 23,
+      "pr_auc_mean": 0.66336,
+      "pr_auc_sd": 0.01741,
+      "roc_auc_mean": 0.84754,
+      "roc_auc_sd": 0.00715,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "H. D minus SeniorCitizen  [chosen: 'lean']",
+      "model": "Logistic regression (log-tenure baseline)",
+      "n_features": 15,
+      "pr_auc_mean": 0.67084,
+      "pr_auc_sd": 0.01783,
+      "roc_auc_mean": 0.85058,
+      "roc_auc_sd": 0.0049,
+      "within_1sd_of_best": true
+    },
+    {
+      "feature_set": "H. D minus SeniorCitizen  [chosen: 'lean']",
+      "model": "XGBoost",
+      "n_features": 15,
+      "pr_auc_mean": 0.6669,
+      "pr_auc_sd": 0.01883,
+      "roc_auc_mean": 0.84913,
+      "roc_auc_sd": 0.00721,
+      "within_1sd_of_best": true
+    }
+  ],
+  "class_weights": [
+    {
+      "model": "Logistic regression (log-tenure baseline)",
+      "class_weighting": "none",
+      "roc_auc": 0.85058,
+      "pr_auc": 0.67084,
+      "brier": 0.13274,
+      "log_loss": 0.4105,
+      "mean_predicted_probability": 0.26547,
+      "observed_prevalence": 0.26535,
+      "ece": 0.01198
+    },
+    {
+      "model": "Logistic regression (log-tenure baseline)",
+      "class_weighting": "balanced",
+      "roc_auc": 0.85047,
+      "pr_auc": 0.6699,
+      "brier": 0.16168,
+      "log_loss": 0.48341,
+      "mean_predicted_probability": 0.41156,
+      "observed_prevalence": 0.26535,
+      "ece": 0.14621
+    },
+    {
+      "model": "XGBoost",
+      "class_weighting": "none",
+      "roc_auc": 0.84913,
+      "pr_auc": 0.6669,
+      "brier": 0.13375,
+      "log_loss": 0.41243,
+      "mean_predicted_probability": 0.26529,
+      "observed_prevalence": 0.26535,
+      "ece": 0.01012
+    },
+    {
+      "model": "XGBoost",
+      "class_weighting": "scale_pos_weight = neg/pos",
+      "roc_auc": 0.84913,
+      "pr_auc": 0.66623,
+      "brier": 0.16132,
+      "log_loss": 0.48087,
+      "mean_predicted_probability": 0.40572,
+      "observed_prevalence": 0.26535,
+      "ece": 0.14036
+    }
+  ],
+  "tuning": {
+    "logreg_log_tenure": {
+      "params": {
+        "C": 0.9846738873614566
+      },
+      "n_trials": 25
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 11,
+        "min_samples_leaf": 31,
+        "max_features": 0.530213962167068
+      },
+      "n_trials": 12
+    },
+    "xgboost": {
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.06484310128596268,
+        "max_depth": 2,
+        "min_child_weight": 11,
+        "subsample": 0.5111227256683077,
+        "colsample_bytree": 0.8657778486286478,
+        "reg_lambda": 0.09711159546010621,
+        "reg_alpha": 0.05602996546855281,
+        "gamma": 3.2726970666187096
+      },
+      "n_trials": 50
+    },
+    "lightgbm": {
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.045934084400306274,
+        "num_leaves": 21,
+        "min_child_samples": 48,
+        "subsample": 0.6093074153333085,
+        "colsample_bytree": 0.7871278691780312,
+        "reg_lambda": 7.144219362301347,
+        "reg_alpha": 2.1927318640025297,
+        "min_split_gain": 0.9885242670748784
+      },
+      "n_trials": 50
+    }
+  },
+  "cv": {
+    "table": [
+      {
+        "model": "logreg_naive",
+        "stage": "default",
+        "roc_auc_mean": 0.843648,
+        "roc_auc_sd": 0.006402,
+        "pr_auc_mean": 0.65377,
+        "pr_auc_sd": 0.01574,
+        "brier_mean": 0.135932,
+        "brier_sd": 0.003135,
+        "log_loss_mean": 0.418966,
+        "log_loss_sd": 0.006997
+      },
+      {
+        "model": "logreg_log_tenure",
+        "stage": "default",
+        "roc_auc_mean": 0.850277,
+        "roc_auc_sd": 0.006768,
+        "pr_auc_mean": 0.670755,
+        "pr_auc_sd": 0.017523,
+        "brier_mean": 0.132857,
+        "brier_sd": 0.003205,
+        "log_loss_mean": 0.410819,
+        "log_loss_sd": 0.007589
+      },
+      {
+        "model": "random_forest",
+        "stage": "default",
+        "roc_auc_mean": 0.845731,
+        "roc_auc_sd": 0.007279,
+        "pr_auc_mean": 0.659361,
+        "pr_auc_sd": 0.019383,
+        "brier_mean": 0.135246,
+        "brier_sd": 0.002806,
+        "log_loss_mean": 0.417839,
+        "log_loss_sd": 0.007116
+      },
+      {
+        "model": "xgboost",
+        "stage": "default",
+        "roc_auc_mean": 0.848541,
+        "roc_auc_sd": 0.007928,
+        "pr_auc_mean": 0.665704,
+        "pr_auc_sd": 0.019478,
+        "brier_mean": 0.133942,
+        "brier_sd": 0.003594,
+        "log_loss_mean": 0.412927,
+        "log_loss_sd": 0.008847
+      },
+      {
+        "model": "lightgbm",
+        "stage": "default",
+        "roc_auc_mean": 0.847386,
+        "roc_auc_sd": 0.008114,
+        "pr_auc_mean": 0.664604,
+        "pr_auc_sd": 0.019511,
+        "brier_mean": 0.134484,
+        "brier_sd": 0.00372,
+        "log_loss_mean": 0.414289,
+        "log_loss_sd": 0.009129
+      },
+      {
+        "model": "logreg_log_tenure",
+        "stage": "tuned",
+        "roc_auc_mean": 0.850261,
+        "roc_auc_sd": 0.006762,
+        "pr_auc_mean": 0.670752,
+        "pr_auc_sd": 0.017496,
+        "brier_mean": 0.132865,
+        "brier_sd": 0.003202,
+        "log_loss_mean": 0.410836,
+        "log_loss_sd": 0.007581
+      },
+      {
+        "model": "random_forest",
+        "stage": "tuned",
+        "roc_auc_mean": 0.847272,
+        "roc_auc_sd": 0.007305,
+        "pr_auc_mean": 0.664387,
+        "pr_auc_sd": 0.017969,
+        "brier_mean": 0.13436,
+        "brier_sd": 0.002865,
+        "log_loss_mean": 0.415278,
+        "log_loss_sd": 0.007744
+      },
+      {
+        "model": "xgboost",
+        "stage": "tuned",
+        "roc_auc_mean": 0.848543,
+        "roc_auc_sd": 0.00746,
+        "pr_auc_mean": 0.66739,
+        "pr_auc_sd": 0.01853,
+        "brier_mean": 0.133773,
+        "brier_sd": 0.003417,
+        "log_loss_mean": 0.41283,
+        "log_loss_sd": 0.00838
+      },
+      {
+        "model": "lightgbm",
+        "stage": "tuned",
+        "roc_auc_mean": 0.84926,
+        "roc_auc_sd": 0.007728,
+        "pr_auc_mean": 0.666699,
+        "pr_auc_sd": 0.017814,
+        "brier_mean": 0.133758,
+        "brier_sd": 0.003547,
+        "log_loss_mean": 0.41286,
+        "log_loss_sd": 0.008404
+      }
+    ],
+    "final": "logreg_log_tenure",
+    "challenger": "xgboost",
+    "selection_rationale": "the tuned log-tenure logistic regression has the highest CV PR-AUC",
+    "selection_mode": "rule",
+    "selection_table": [
+      {
+        "model": "Logistic regression (log-tenure baseline)",
+        "mean_pr_auc": 0.67075,
+        "vs_baseline_mean_diff": 0.0,
+        "paired_se": 0.0,
+        "folds_better_than_baseline": "0/15"
+      },
+      {
+        "model": "Random Forest",
+        "mean_pr_auc": 0.66439,
+        "vs_baseline_mean_diff": -0.00637,
+        "paired_se": 0.00216,
+        "folds_better_than_baseline": "4/15"
+      },
+      {
+        "model": "XGBoost",
+        "mean_pr_auc": 0.66739,
+        "vs_baseline_mean_diff": -0.00336,
+        "paired_se": 0.0014,
+        "folds_better_than_baseline": "3/15"
+      },
+      {
+        "model": "LightGBM",
+        "mean_pr_auc": 0.6667,
+        "vs_baseline_mean_diff": -0.00405,
+        "paired_se": 0.00157,
+        "folds_better_than_baseline": "4/15"
+      }
+    ],
+    "log_tenure_vs_naive_logreg_pr_auc_gain": 0.01698,
+    "log_tenure_vs_naive_folds_better": "14/15"
+  },
+  "calibration": {
+    "rows": [
+      {
+        "variant": "as trained (raw probabilities)",
+        "brier": 0.13287,
+        "log_loss": 0.41084,
+        "ece": 0.01224
+      },
+      {
+        "variant": "+ sigmoid calibration",
+        "brier": 0.13273,
+        "log_loss": 0.41044,
+        "ece": 0.01002
+      },
+      {
+        "variant": "+ isotonic calibration",
+        "brier": 0.13271,
+        "log_loss": 0.41613,
+        "ece": 0.01089
+      }
+    ],
+    "raw_ece": 0.01224,
+    "needs_calibration": false
+  },
+  "threshold": {
+    "threshold": 0.24,
+    "net_benefit_per_1000_smoothed": 14347.516,
+    "net_benefit_per_1000_raw": 14350.707,
+    "plateau_low": 0.2,
+    "plateau_high": 0.32,
+    "share_contacted": 0.4405,
+    "campaign_profitable": true,
+    "break_even_prob_avg_churner_value": 0.2238,
+    "oof_precision_at_threshold": 0.5033,
+    "oof_recall_at_threshold": 0.8355,
+    "oof_net_benefit_per_1000_at_0.50": 11675.6
+  },
+  "test": {
+    "roc_auc": [
+      0.848166,
+      0.826472,
+      0.869186
+    ],
+    "pr_auc": [
+      0.672384,
+      0.625153,
+      0.719298
+    ],
+    "brier": [
+      0.13462,
+      0.12498,
+      0.14485
+    ],
+    "at_threshold": {
+      "threshold": 0.24,
+      "precision": [
+        0.504039,
+        0.465187,
+        0.541202
+      ],
+      "recall": [
+        0.834225,
+        0.796391,
+        0.870231
+      ],
+      "f1": [
+        0.628399,
+        0.589604,
+        0.663475
+      ],
+      "n_contacted": 619,
+      "share_contacted": 0.439319,
+      "accuracy": 0.738112,
+      "majority_class_accuracy": 0.734564,
+      "tp": 312,
+      "fp": 307,
+      "fn": 62,
+      "tn": 728
+    },
+    "at_default_0.50": {
+      "precision": 0.651877,
+      "recall": 0.510695,
+      "f1": 0.572714,
+      "accuracy": 0.797729,
+      "n_contacted": 293
+    },
+    "recall_at_precision": {
+      "0.5": {
+        "target_precision": 0.5,
+        "recall": 0.836898,
+        "threshold": 0.237002
+      },
+      "0.6": {
+        "target_precision": 0.6,
+        "recall": 0.649733,
+        "threshold": 0.394277
+      },
+      "0.7": {
+        "target_precision": 0.7,
+        "recall": 0.385027,
+        "threshold": 0.58742
+      }
+    },
+    "all_models": [
+      {
+        "model": "Logistic regression (naive baseline)",
+        "roc_auc": 0.84167,
+        "pr_auc": 0.654,
+        "brier": 0.13742,
+        "log_loss": 0.41985
+      },
+      {
+        "model": "Logistic regression (log-tenure baseline) [final]",
+        "roc_auc": 0.84817,
+        "pr_auc": 0.67238,
+        "brier": 0.13462,
+        "log_loss": 0.41098
+      },
+      {
+        "model": "Random Forest",
+        "roc_auc": 0.84338,
+        "pr_auc": 0.65604,
+        "brier": 0.1367,
+        "log_loss": 0.41666
+      },
+      {
+        "model": "XGBoost",
+        "roc_auc": 0.8498,
+        "pr_auc": 0.67416,
+        "brier": 0.13383,
+        "log_loss": 0.40914
+      },
+      {
+        "model": "LightGBM",
+        "roc_auc": 0.84801,
+        "pr_auc": 0.66708,
+        "brier": 0.13531,
+        "log_loss": 0.4133
+      }
+    ],
+    "paired_vs": {
+      "logreg_naive": {
+        "roc_auc": {
+          "diff": 0.00649,
+          "ci_low": 0.00103,
+          "ci_high": 0.01177,
+          "prob_a_better": 0.9895
+        },
+        "pr_auc": {
+          "diff": 0.01838,
+          "ci_low": -0.00104,
+          "ci_high": 0.03764,
+          "prob_a_better": 0.966
+        }
+      },
+      "xgboost": {
+        "roc_auc": {
+          "diff": -0.00163,
+          "ci_low": -0.00446,
+          "ci_high": 0.0011,
+          "prob_a_better": 0.1145
+        },
+        "pr_auc": {
+          "diff": -0.00178,
+          "ci_low": -0.00951,
+          "ci_high": 0.00584,
+          "prob_a_better": 0.3175
+        }
+      }
+    }
+  },
+  "business_test": {
+    "net_benefit_per_1000": [
+      13891.483,
+      11605.635,
+      16066.99
+    ],
+    "net_benefit_test_set": 19573.0,
+    "net_benefit_full_base_scaled": 97838.0,
+    "strategies": [
+      {
+        "strategy": "Do nothing",
+        "n_contacted": 0,
+        "share_contacted": 0.0,
+        "precision": NaN,
+        "recall": 0.0,
+        "net_benefit": 0.0,
+        "net_benefit_per_1000": 0.0,
+        "pct_of_oracle": 0.0,
+        "net_benefit_ci_low": 0.0,
+        "net_benefit_ci_high": 0.0
+      },
+      {
+        "strategy": "Contact everyone",
+        "n_contacted": 1409,
+        "share_contacted": 1.0,
+        "precision": 0.2654,
+        "recall": 1.0,
+        "net_benefit": 6477.55,
+        "net_benefit_per_1000": 4597.2676,
+        "pct_of_oracle": 0.2002,
+        "net_benefit_ci_low": 1796.7654,
+        "net_benefit_ci_high": 7320.2972
+      },
+      {
+        "strategy": "Rule: all month-to-month customers",
+        "n_contacted": 780,
+        "share_contacted": 0.5536,
+        "precision": 0.4218,
+        "recall": 0.8797,
+        "net_benefit": 16089.3,
+        "net_benefit_per_1000": 11418.9496,
+        "pct_of_oracle": 0.4973,
+        "net_benefit_ci_low": 9094.9206,
+        "net_benefit_ci_high": 13682.2795
+      },
+      {
+        "strategy": "Rule: month-to-month + electronic check",
+        "n_contacted": 388,
+        "share_contacted": 0.2754,
+        "precision": 0.518,
+        "recall": 0.5374,
+        "net_benefit": 12958.85,
+        "net_benefit_per_1000": 9197.1966,
+        "pct_of_oracle": 0.4006,
+        "net_benefit_ci_low": 7402.9356,
+        "net_benefit_ci_high": 10993.4018
+      },
+      {
+        "strategy": "Rule: month-to-month + first-year tenure",
+        "n_contacted": 408,
+        "share_contacted": 0.2896,
+        "precision": 0.5,
+        "recall": 0.5455,
+        "net_benefit": 10191.9,
+        "net_benefit_per_1000": 7233.428,
+        "pct_of_oracle": 0.315,
+        "net_benefit_ci_low": 5610.3384,
+        "net_benefit_ci_high": 8867.4326
+      },
+      {
+        "strategy": "Model @ default 0.50 threshold",
+        "n_contacted": 293,
+        "share_contacted": 0.2079,
+        "precision": 0.6519,
+        "recall": 0.5107,
+        "net_benefit": 15594.325,
+        "net_benefit_per_1000": 11067.6544,
+        "pct_of_oracle": 0.482,
+        "net_benefit_ci_low": 9242.4011,
+        "net_benefit_ci_high": 12892.3115
+      },
+      {
+        "strategy": "Model @ cost-optimal threshold (0.24)",
+        "n_contacted": 619,
+        "share_contacted": 0.4393,
+        "precision": 0.504,
+        "recall": 0.8342,
+        "net_benefit": 19573.1,
+        "net_benefit_per_1000": 13891.4833,
+        "pct_of_oracle": 0.605,
+        "net_benefit_ci_low": 11641.9766,
+        "net_benefit_ci_high": 16209.0902
+      },
+      {
+        "strategy": "Model, value-aware (per-customer break-even)",
+        "n_contacted": 573,
+        "share_contacted": 0.4067,
+        "precision": 0.5044,
+        "recall": 0.7727,
+        "net_benefit": 20819.55,
+        "net_benefit_per_1000": 14776.1178,
+        "pct_of_oracle": 0.6435,
+        "net_benefit_ci_low": 12360.9226,
+        "net_benefit_ci_high": 17026.1524
+      },
+      {
+        "strategy": "Oracle (contact exactly the churners)",
+        "n_contacted": 374,
+        "share_contacted": 0.2654,
+        "precision": 1.0,
+        "recall": 1.0,
+        "net_benefit": 32352.55,
+        "net_benefit_per_1000": 22961.3556,
+        "pct_of_oracle": 1.0,
+        "net_benefit_ci_low": 20729.9432,
+        "net_benefit_ci_high": 25185.5629
+      }
+    ],
+    "model_vs": [
+      {
+        "model_minus": "Do nothing",
+        "diff_per_1000": 13891.483,
+        "ci_low": 11744.745,
+        "ci_high": 16172.765,
+        "prob_a_better": 1.0
+      },
+      {
+        "model_minus": "Contact everyone",
+        "diff_per_1000": 9294.216,
+        "ci_low": 8013.755,
+        "ci_high": 10555.949,
+        "prob_a_better": 1.0
+      },
+      {
+        "model_minus": "Rule: all month-to-month customers",
+        "diff_per_1000": 2472.534,
+        "ci_low": 1750.253,
+        "ci_high": 3197.681,
+        "prob_a_better": 1.0
+      },
+      {
+        "model_minus": "Rule: month-to-month + electronic check",
+        "diff_per_1000": 4694.287,
+        "ci_low": 3329.367,
+        "ci_high": 6172.759,
+        "prob_a_better": 1.0
+      },
+      {
+        "model_minus": "Rule: month-to-month + first-year tenure",
+        "diff_per_1000": 6658.055,
+        "ci_low": 5048.168,
+        "ci_high": 8328.025,
+        "prob_a_better": 1.0
+      },
+      {
+        "model_minus": "Model @ default 0.50 threshold",
+        "diff_per_1000": 2823.829,
+        "ci_low": 1528.216,
+        "ci_high": 4269.613,
+        "prob_a_better": 1.0
+      }
+    ],
+    "value_aware_minus_global": {
+      "diff_per_1000": 884.634,
+      "ci_low": 139.902,
+      "ci_high": 1718.552,
+      "prob_a_better": 0.992
+    },
+    "oracle_net_benefit_per_1000": 22961.4,
+    "scale_factor_to_full_base": 4.999
+  },
+  "group_check": [
+    {
+      "attribute": "gender",
+      "group": "Female",
+      "n": 716,
+      "churn_rate": 0.257,
+      "flagged_share": 0.4288,
+      "recall": 0.8315,
+      "precision": 0.4984,
+      "false_positive_rate": 0.2895
+    },
+    {
+      "attribute": "gender",
+      "group": "Male",
+      "n": 693,
+      "churn_rate": 0.2742,
+      "flagged_share": 0.4502,
+      "recall": 0.8368,
+      "precision": 0.5096,
+      "false_positive_rate": 0.3042
+    },
+    {
+      "attribute": "SeniorCitizen",
+      "group": "Not senior",
+      "n": 1175,
+      "churn_rate": 0.2374,
+      "flagged_share": 0.3991,
+      "recall": 0.7993,
+      "precision": 0.4755,
+      "false_positive_rate": 0.2746
+    },
+    {
+      "attribute": "SeniorCitizen",
+      "group": "Senior citizen",
+      "n": 234,
+      "churn_rate": 0.406,
+      "flagged_share": 0.641,
+      "recall": 0.9368,
+      "precision": 0.5933,
+      "false_positive_rate": 0.4388
+    }
+  ],
+  "sensitivity": {
+    "breakeven_save_rate": 0.043,
+    "optimal_threshold_min": 0.06,
+    "optimal_threshold_max": 0.91,
+    "share_profitable_cells": 1.0,
+    "net_benefit_per_1000_min": 4.0,
+    "net_benefit_per_1000_max": 39152.0
+  },
+  "shap": {
+    "additivity_error": 1.3322676295501878e-15,
+    "top_features": [
+      {
+        "feature": "tenure",
+        "label": "Tenure",
+        "share_of_total": 0.2117
+      },
+      {
+        "feature": "InternetService",
+        "label": "Internet service type",
+        "share_of_total": 0.1883
+      },
+      {
+        "feature": "Contract",
+        "label": "Contract type",
+        "share_of_total": 0.1874
+      },
+      {
+        "feature": "MultipleLines",
+        "label": "Multiple phone lines",
+        "share_of_total": 0.0656
+      },
+      {
+        "feature": "PaperlessBilling",
+        "label": "Paperless billing",
+        "share_of_total": 0.0563
+      },
+      {
+        "feature": "PaymentMethod",
+        "label": "Payment method",
+        "share_of_total": 0.0519
+      },
+      {
+        "feature": "StreamingTV",
+        "label": "Streaming TV",
+        "share_of_total": 0.0482
+      },
+      {
+        "feature": "TechSupport",
+        "label": "Tech support add-on",
+        "share_of_total": 0.044
+      }
+    ],
+    "agreement": {
+      "challenger": "xgboost",
+      "spearman": 0.9679,
+      "top5_overlap": 4
+    },
+    "example_customers": {
+      "Highest-risk customer": {
+        "row": 533,
+        "p": 0.924
+      },
+      "Customer near the threshold": {
+        "row": 873,
+        "p": 0.24
+      },
+      "Lowest-risk customer": {
+        "row": 1372,
+        "p": 0.004
+      }
+    }
+  },
+  "scoring": {
+    "n_scored": 7043,
+    "active_customers": 5174,
+    "call_list_size": 1438,
+    "call_list_expected_net_benefit": 40740.0,
+    "call_list_monthly_revenue": 120994.0,
+    "oof_roc_auc_all_customers": 0.849846,
+    "mean_probability_active": 0.180948,
+    "cross_fit_vs_test_importance_spearman": 0.9786
+  },
+  "model_artifact": {
+    "features_used": [
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "tenure"
+    ],
+    "n_features_used": 15,
+    "hyperparameters": {
+      "C": 0.9846738873614566
+    },
+    "versions": {
+      "python": "3.13.7",
+      "scikit-learn": "1.9.0",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.7.0",
+      "shap": "0.54.1",
+      "optuna": "5.1.0",
+      "pandas": "3.0.5",
+      "numpy": "2.5.1"
+    }
+  },
+  "runtime_seconds": 564.6
+}

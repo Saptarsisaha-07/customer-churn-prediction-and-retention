@@ -1,0 +1,5 @@
+attribute,group,n,churn_rate,flagged_share,recall,precision,false_positive_rate
+gender,Female,716,0.257,0.4288,0.8315,0.4984,0.2895
+gender,Male,693,0.2742,0.4502,0.8368,0.5096,0.3042
+SeniorCitizen,Not senior,1175,0.2374,0.3991,0.7993,0.4755,0.2746
+SeniorCitizen,Senior citizen,234,0.406,0.641,0.9368,0.5933,0.4388
