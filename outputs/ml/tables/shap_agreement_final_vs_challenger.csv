@@ -1,16 +1,16 @@
 feature,label,mean_abs_shap_final,mean_abs_shap_challenger
-tenure,Tenure,0.6866,0.66945
-InternetService,Internet service type,0.61052,0.56639
-Contract,Contract type,0.60782,0.65368
-MultipleLines,Multiple phone lines,0.21275,0.15553
-PaperlessBilling,Paperless billing,0.18249,0.17158
-PaymentMethod,Payment method,0.16819,0.18098
-StreamingTV,Streaming TV,0.15642,0.16126
-TechSupport,Tech support add-on,0.14276,0.10709
-StreamingMovies,Streaming movies,0.11362,0.13753
-OnlineSecurity,Online security add-on,0.10746,0.09237
-PhoneService,Phone service,0.10306,0.07948
-Dependents,Has dependents,0.07307,0.0726
-OnlineBackup,Online backup add-on,0.05654,0.04301
-DeviceProtection,Device protection add-on,0.0176,0.00803
-Partner,Has partner,0.00405,0.00467
+tenure,Tenure,0.68589,0.51231
+Contract,Contract type,0.62168,0.83611
+InternetService,Internet service type,0.61765,0.50182
+MultipleLines,Multiple phone lines,0.18322,0.09441
+PaymentMethod,Payment method,0.1675,0.18261
+PaperlessBilling,Paperless billing,0.15164,0.097
+StreamingMovies,Streaming movies,0.13916,0.13336
+OnlineSecurity,Online security add-on,0.13738,0.08064
+StreamingTV,Streaming TV,0.11603,0.13234
+TechSupport,Tech support add-on,0.10874,0.05592
+PhoneService,Phone service,0.09751,0.054
+Dependents,Has dependents,0.08616,0.04951
+Partner,Has partner,0.05141,0.0186
+OnlineBackup,Online backup add-on,0.04243,0.02411
+DeviceProtection,Device protection add-on,0.01705,0.01309

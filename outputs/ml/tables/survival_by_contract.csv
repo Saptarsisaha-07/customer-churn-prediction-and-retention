@@ -1,0 +1,5 @@
+segment,n,churned,rmst_12m_months,rmst_24m_months,survival_12m_pct,survival_24m_pct
+Overall,7043,1869,10.78,20.57,84.3,78.9
+Month-to-month,3875,1655,9.72,17.46,70.3,58.6
+One year,1473,166,11.97,23.8,99.1,97.8
+Two year,1695,48,12.0,24.0,100.0,100.0

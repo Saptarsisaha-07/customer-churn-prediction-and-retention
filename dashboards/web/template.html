@@ -650,11 +650,11 @@
         <div class="hl">Base Churn Rate</div>
       </div>
       <div class="h-badge">
-        <div class="hv" id="hdr-cutoff">24%</div>
+        <div class="hv" id="hdr-cutoff">-</div>
         <div class="hl">Optimal Cutoff</div>
       </div>
       <div class="h-badge">
-        <div class="hv" id="hdr-net">$13,891</div>
+        <div class="hv" id="hdr-net">-</div>
         <div class="hl">Net Benefit / 1K</div>
       </div>
     </div>
@@ -666,7 +666,7 @@
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Executive Audit</button>
       <button class="tab-btn" data-tab="simulator" role="tab" aria-selected="false">Cost-Threshold Simulator</button>
-      <button class="tab-btn" data-tab="calllist" role="tab" aria-selected="false">Retention Call List (<span id="nav-call-count">1,438</span>)</button>
+      <button class="tab-btn" data-tab="calllist" role="tab" aria-selected="false">Retention Call List (<span id="nav-call-count">-</span>)</button>
     </div>
     <div class="filter-group" id="contract-filter-bar">
       <span class="filter-lbl">Contract Slice:</span>
@@ -708,17 +708,17 @@
         </div>
         <div class="kpi-node">
           <div class="kpi-dot"></div>
-          <div class="val" id="kpi-roc">0.848</div>
+          <div class="val" id="kpi-roc">-</div>
           <div class="lbl">Held-Out ROC-AUC</div>
         </div>
         <div class="kpi-node plum">
           <div class="kpi-dot"></div>
-          <div class="val" id="kpi-net-1k">$13,891</div>
+          <div class="val" id="kpi-net-1k">-</div>
           <div class="lbl">Model Net Benefit / 1K</div>
         </div>
         <div class="kpi-node">
           <div class="kpi-dot"></div>
-          <div class="val" id="kpi-call-size">1,438</div>
+          <div class="val" id="kpi-call-size">-</div>
           <div class="lbl">Actionable Call Leads</div>
         </div>
       </div>
@@ -767,7 +767,7 @@
             </div>
             <div class="gauge-wrap">
               <div id="gauge-recall" style="width:190px;height:130px;"></div>
-              <div class="gauge-val" id="gauge-recall-val">83.4%</div>
+              <div class="gauge-val" id="gauge-recall-val">-</div>
               <div class="gauge-cap">Churners caught</div>
             </div>
           </div>
@@ -897,13 +897,13 @@
         </div>
 
         <div class="tier-list" style="margin-top:0.8rem;">
-          <div class="tier-item"><span>Net / 1,000</span><strong id="sim-nb-1k" style="color:var(--plum)">$13,891</strong></div>
-          <div class="tier-item"><span>Contacted</span><strong id="sim-contacted">44%</strong></div>
-          <div class="tier-item"><span>Precision</span><strong id="sim-precision">50%</strong></div>
-          <div class="tier-item"><span>Recall</span><strong id="sim-recall">83%</strong></div>
+          <div class="tier-item"><span>Net / 1,000</span><strong id="sim-nb-1k" style="color:var(--plum)">-</strong></div>
+          <div class="tier-item"><span>Contacted</span><strong id="sim-contacted">-</strong></div>
+          <div class="tier-item"><span>Precision</span><strong id="sim-precision">-</strong></div>
+          <div class="tier-item"><span>Recall</span><strong id="sim-recall">-</strong></div>
         </div>
         <p class="card-sub" style="margin-top:0.8rem;">
-          Break-even save rate at current offer cost: <strong id="sim-breakeven">4.3%</strong>.
+          Break-even save rate at current offer cost: <strong id="sim-breakeven">-</strong>.
         </p>
       </div>
 
@@ -1259,7 +1259,7 @@ function updateContractKPIs(contractKey) {
   drawTrafficGauge('gauge-churn', prof.churn_rate_pct, true);
 }
 updateContractKPIs('All');
-drawTrafficGauge('gauge-recall', ML.recall_at_threshold || 83.4, false);
+drawTrafficGauge('gauge-recall', ML.recall_at_threshold || 0, false);
 
 function switchTab(name) {
   document.querySelectorAll('.tab-btn').forEach(b => {

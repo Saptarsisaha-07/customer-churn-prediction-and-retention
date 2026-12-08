@@ -1,2 +1,2 @@
 comparison,diff_per_1000,ci_low,ci_high,prob_a_better
-value-aware policy minus single global threshold,884.634,139.902,1718.55,0.992
+value-aware policy minus single global threshold,311.601,-191.373,927.447,0.877

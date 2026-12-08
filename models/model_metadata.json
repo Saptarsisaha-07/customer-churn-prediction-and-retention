@@ -2,7 +2,7 @@
   "model": "logreg_log_tenure",
   "model_label": "Logistic regression (log-tenure baseline)",
   "hyperparameters": {
-    "C": 0.9846738873614566
+    "C": 87.04423169178163
   },
   "features_used": [
     "Partner",
@@ -29,8 +29,8 @@
   },
   "decision_threshold": 0.24,
   "threshold_plateau": [
-    0.20000000000000004,
-    0.32
+    0.18000000000000002,
+    0.33
   ],
   "business_assumptions": {
     "offer_cost": 25.0,
@@ -43,14 +43,14 @@
   "refit_note": "Reported metrics come from the train/test protocol; this artifact is the same pipeline refit on all rows.",
   "test_metrics": {
     "roc_auc": [
-      0.848166,
-      0.826472,
-      0.869186
+      0.860661,
+      0.838861,
+      0.881023
     ],
     "pr_auc": [
-      0.672384,
-      0.625153,
-      0.719298
+      0.685866,
+      0.636569,
+      0.732577
     ]
   },
   "versions": {

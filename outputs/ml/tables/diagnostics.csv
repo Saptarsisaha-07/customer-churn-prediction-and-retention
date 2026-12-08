@@ -1,10 +1,10 @@
 check,result,verdict
-"corr(TotalCharges, tenure x MonthlyCharges)",0.999563,redundant (collinear) -> dropped; not a leak
-TotalCharges / (tenure x MonthlyCharges): churned,1.00068,same as retained -> carries no label information
-TotalCharges / (tenure x MonthlyCharges): retained,1.00091,
-Best single-feature out-of-fold AUC (tenure),0.737835,PASS: far below the >0.9 a leaked column would show
-Mean AUC with shuffled labels (should be ~0.5),0.505116,PASS: no label information leaks through preprocessing
-Rows in duplicate-feature groups,49,0.9% of rows; negligible effect on CV
-R^2 of MonthlyCharges explained by service columns,0.99882,a price list -> dropped (adds no information)
-VIF of MonthlyCharges when included,848.48,severe collinearity (rule of thumb: >10)
-gender vs churn: chi-square p-value (training split),0.252951,no association -> dropped (also a protected attribute)
+"corr(TotalCharges, tenure x MonthlyCharges)",0.99956,redundant (collinear) -> dropped; not a leak
+TotalCharges / (tenure x MonthlyCharges): churned,0.999495,same as retained -> carries no label information
+TotalCharges / (tenure x MonthlyCharges): retained,1.00047,
+Best single-feature out-of-fold AUC (tenure),0.738487,PASS: far below the >0.9 a leaked column would show
+Mean AUC with shuffled labels (should be ~0.5),0.500923,PASS: no label information leaks through preprocessing
+Rows in duplicate-feature groups,50,0.9% of rows; negligible effect on CV
+R^2 of MonthlyCharges explained by service columns,0.998842,a price list -> dropped (adds no information)
+VIF of MonthlyCharges when included,864.66,severe collinearity (rule of thumb: >10)
+gender vs churn: chi-square p-value (training split),0.708639,no association -> dropped (also a protected attribute)

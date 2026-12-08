@@ -1,0 +1,202 @@
+{
+  "n_reference": 5625,
+  "n_current": 1418,
+  "max_psi": 0.01352,
+  "max_psi_feature": "predicted_probability",
+  "drift_alert": false,
+  "ece": 0.02298,
+  "brier": 0.12772,
+  "calibration_alert": false,
+  "top_decile_lift": 3.093,
+  "top_3_deciles_capture_pct": 69.6,
+  "psi_rows": [
+    {
+      "feature": "predicted_probability",
+      "kind": "score",
+      "psi": 0.01352,
+      "status": "stable"
+    },
+    {
+      "feature": "MonthlyCharges",
+      "kind": "numeric",
+      "psi": 0.00877,
+      "status": "stable"
+    },
+    {
+      "feature": "tenure",
+      "kind": "numeric",
+      "psi": 0.00708,
+      "status": "stable"
+    },
+    {
+      "feature": "PaymentMethod",
+      "kind": "categorical",
+      "psi": 0.00455,
+      "status": "stable"
+    },
+    {
+      "feature": "OnlineSecurity",
+      "kind": "categorical",
+      "psi": 0.00147,
+      "status": "stable"
+    },
+    {
+      "feature": "Dependents",
+      "kind": "categorical",
+      "psi": 0.00133,
+      "status": "stable"
+    },
+    {
+      "feature": "InternetService",
+      "kind": "categorical",
+      "psi": 0.001,
+      "status": "stable"
+    },
+    {
+      "feature": "TechSupport",
+      "kind": "categorical",
+      "psi": 0.00092,
+      "status": "stable"
+    },
+    {
+      "feature": "Partner",
+      "kind": "categorical",
+      "psi": 0.0009,
+      "status": "stable"
+    },
+    {
+      "feature": "Contract",
+      "kind": "categorical",
+      "psi": 0.00065,
+      "status": "stable"
+    },
+    {
+      "feature": "PaperlessBilling",
+      "kind": "categorical",
+      "psi": 0.00015,
+      "status": "stable"
+    }
+  ],
+  "decile_rows": [
+    {
+      "decile": 1,
+      "n": 142,
+      "churned": 114,
+      "mean_predicted_prob": 0.77625,
+      "observed_churn_rate": 0.80282,
+      "abs_cal_error": 0.02657,
+      "decile_lift": 3.093,
+      "cum_capture_rate": 0.30978,
+      "cum_lift": 3.093,
+      "population_share": 0.1001
+    },
+    {
+      "decile": 2,
+      "n": 142,
+      "churned": 84,
+      "mean_predicted_prob": 0.57997,
+      "observed_churn_rate": 0.59155,
+      "abs_cal_error": 0.01158,
+      "decile_lift": 2.279,
+      "cum_capture_rate": 0.53804,
+      "cum_lift": 2.686,
+      "population_share": 0.2003
+    },
+    {
+      "decile": 3,
+      "n": 142,
+      "churned": 58,
+      "mean_predicted_prob": 0.45405,
+      "observed_churn_rate": 0.40845,
+      "abs_cal_error": 0.0456,
+      "decile_lift": 1.574,
+      "cum_capture_rate": 0.69565,
+      "cum_lift": 2.316,
+      "population_share": 0.3004
+    },
+    {
+      "decile": 4,
+      "n": 142,
+      "churned": 38,
+      "mean_predicted_prob": 0.33536,
+      "observed_churn_rate": 0.26761,
+      "abs_cal_error": 0.06776,
+      "decile_lift": 1.031,
+      "cum_capture_rate": 0.79891,
+      "cum_lift": 1.994,
+      "population_share": 0.4006
+    },
+    {
+      "decile": 5,
+      "n": 142,
+      "churned": 33,
+      "mean_predicted_prob": 0.23878,
+      "observed_churn_rate": 0.23239,
+      "abs_cal_error": 0.00638,
+      "decile_lift": 0.895,
+      "cum_capture_rate": 0.88859,
+      "cum_lift": 1.775,
+      "population_share": 0.5007
+    },
+    {
+      "decile": 6,
+      "n": 142,
+      "churned": 18,
+      "mean_predicted_prob": 0.15175,
+      "observed_churn_rate": 0.12676,
+      "abs_cal_error": 0.02499,
+      "decile_lift": 0.488,
+      "cum_capture_rate": 0.9375,
+      "cum_lift": 1.56,
+      "population_share": 0.6008
+    },
+    {
+      "decile": 7,
+      "n": 142,
+      "churned": 12,
+      "mean_predicted_prob": 0.08571,
+      "observed_churn_rate": 0.08451,
+      "abs_cal_error": 0.0012,
+      "decile_lift": 0.326,
+      "cum_capture_rate": 0.97011,
+      "cum_lift": 1.384,
+      "population_share": 0.701
+    },
+    {
+      "decile": 8,
+      "n": 142,
+      "churned": 10,
+      "mean_predicted_prob": 0.04431,
+      "observed_churn_rate": 0.07042,
+      "abs_cal_error": 0.02611,
+      "decile_lift": 0.271,
+      "cum_capture_rate": 0.99728,
+      "cum_lift": 1.245,
+      "population_share": 0.8011
+    },
+    {
+      "decile": 9,
+      "n": 141,
+      "churned": 1,
+      "mean_predicted_prob": 0.01952,
+      "observed_churn_rate": 0.00709,
+      "abs_cal_error": 0.01243,
+      "decile_lift": 0.027,
+      "cum_capture_rate": 1.0,
+      "cum_lift": 1.11,
+      "population_share": 0.9006
+    },
+    {
+      "decile": 10,
+      "n": 141,
+      "churned": 0,
+      "mean_predicted_prob": 0.00734,
+      "observed_churn_rate": 0.0,
+      "abs_cal_error": 0.00734,
+      "decile_lift": 0.0,
+      "cum_capture_rate": 1.0,
+      "cum_lift": 1.0,
+      "population_share": 1.0
+    }
+  ]
+}

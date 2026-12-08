@@ -1,0 +1,81 @@
+{
+  "logrank_contract": {
+    "chi2": 2352.872538259338,
+    "df": 2,
+    "p_value": 0.0
+  },
+  "cox_c_index_train": 0.8693,
+  "cox_c_index_test": 0.8716,
+  "survival_by_contract": [
+    {
+      "segment": "Overall",
+      "n": 7043,
+      "churned": 1869,
+      "rmst_12m_months": 10.78,
+      "rmst_24m_months": 20.57,
+      "survival_12m_pct": 84.3,
+      "survival_24m_pct": 78.9
+    },
+    {
+      "segment": "Month-to-month",
+      "n": 3875,
+      "churned": 1655,
+      "rmst_12m_months": 9.72,
+      "rmst_24m_months": 17.46,
+      "survival_12m_pct": 70.3,
+      "survival_24m_pct": 58.6
+    },
+    {
+      "segment": "One year",
+      "n": 1473,
+      "churned": 166,
+      "rmst_12m_months": 11.97,
+      "rmst_24m_months": 23.8,
+      "survival_12m_pct": 99.1,
+      "survival_24m_pct": 97.8
+    },
+    {
+      "segment": "Two year",
+      "n": 1695,
+      "churned": 48,
+      "rmst_12m_months": 12.0,
+      "rmst_24m_months": 24.0,
+      "survival_12m_pct": 100.0,
+      "survival_24m_pct": 100.0
+    }
+  ],
+  "horizon_comparison": [
+    {
+      "contract": "Month-to-month",
+      "active_customers": 2220,
+      "mean_cond_exp_months_12m_cap": 10.75,
+      "mean_cond_exp_months_24m_cap": 19.3,
+      "mean_flat_12m_value_usd": 368.78,
+      "mean_surv_12m_value_usd": 329.43,
+      "mean_surv_24m_value_usd": 588.18
+    },
+    {
+      "contract": "One year",
+      "active_customers": 1307,
+      "mean_cond_exp_months_12m_cap": 11.42,
+      "mean_cond_exp_months_24m_cap": 21.72,
+      "mean_flat_12m_value_usd": 375.05,
+      "mean_surv_12m_value_usd": 353.22,
+      "mean_surv_24m_value_usd": 667.41
+    },
+    {
+      "contract": "Two year",
+      "active_customers": 1647,
+      "mean_cond_exp_months_12m_cap": 11.89,
+      "mean_cond_exp_months_24m_cap": 23.64,
+      "mean_flat_12m_value_usd": 360.07,
+      "mean_surv_12m_value_usd": 356.59,
+      "mean_surv_24m_value_usd": 709.29
+    }
+  ],
+  "synthetic_pilot_uplift": {
+    "is_synthetic_simulation": true,
+    "overall_obs_uplift_pp": 5.82,
+    "top_3_deciles_obs_uplift_pp": 12.28
+  }
+}

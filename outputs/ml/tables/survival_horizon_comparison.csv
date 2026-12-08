@@ -1,0 +1,4 @@
+contract,active_customers,mean_cond_exp_months_12m_cap,mean_cond_exp_months_24m_cap,mean_flat_12m_value_usd,mean_surv_12m_value_usd,mean_surv_24m_value_usd
+Month-to-month,2220,10.75,19.3,368.78,329.43,588.18
+One year,1307,11.42,21.72,375.05,353.22,667.41
+Two year,1647,11.89,23.64,360.07,356.59,709.29

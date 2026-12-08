@@ -1,5 +1,5 @@
 model,class_weighting,roc_auc,pr_auc,brier,log_loss,mean_predicted_probability,observed_prevalence,ece
-Logistic regression (log-tenure baseline),none,0.85058,0.67084,0.13274,0.4105,0.26547,0.26535,0.01198
-Logistic regression (log-tenure baseline),balanced,0.85047,0.6699,0.16168,0.48341,0.41156,0.26535,0.14621
-XGBoost,none,0.84913,0.6669,0.13375,0.41243,0.26529,0.26535,0.01012
-XGBoost,scale_pos_weight = neg/pos,0.84913,0.66623,0.16132,0.48087,0.40572,0.26535,0.14036
+Logistic regression (log-tenure baseline),none,0.84754,0.66822,0.13458,0.41441,0.26712,0.26684,0.00733
+Logistic regression (log-tenure baseline),balanced,0.84754,0.66802,0.16314,0.48697,0.41334,0.26684,0.14649
+XGBoost,none,0.84644,0.66243,0.1355,0.41617,0.26699,0.26684,0.01181
+XGBoost,scale_pos_weight = neg/pos,0.84651,0.66296,0.16271,0.48417,0.40718,0.26684,0.14033

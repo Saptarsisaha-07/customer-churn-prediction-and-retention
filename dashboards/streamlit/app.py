@@ -306,11 +306,11 @@ K = art["kpis"]
 top_left, top_right = st.columns([2.2, 1.0])
 with top_left:
     st.markdown(
-        """
+        f"""
         <div class="brand-row">
           <span class="brand-mark">CI</span>
           <span class="brand-name">ChurnIQ Workspace</span>
-          <span class="brand-tag">ROC-AUC 0.848 &middot; Cost Cutoff 24%</span>
+          <span class="brand-tag">ROC-AUC {M['test']['roc_auc'][0]:.3f} &middot; Cost Cutoff {M['threshold']['threshold']:.0%}</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -422,15 +422,19 @@ if page == "Overview":
     c_bot_l, c_bot_r = st.columns(2)
     with c_bot_l:
         with st.container(border=True):
-            st.markdown("<div class='section-title'>Net Benefit vs. Probability Threshold</div><div class='section-sub'>Peak payoff across 20%&ndash;32% vs. 0.50 default cutoff</div>", unsafe_allow_html=True)
+            st.markdown(
+                f"<div class='section-title'>Net Benefit vs. Probability Threshold</div>"
+                f"<div class='section-sub'>Peak payoff across {M['threshold']['plateau_low']:.0%}&ndash;{M['threshold']['plateau_high']:.0%} vs. 0.50 default cutoff</div>",
+                unsafe_allow_html=True,
+            )
             curve = art["curve"].copy()
             curve["smooth_nb"] = curve["net_benefit_per_1000"].rolling(5, center=True, min_periods=1).mean()
             fig_curve = go.Figure()
             fig_curve.add_vrect(x0=M["threshold"]["plateau_low"], x1=M["threshold"]["plateau_high"], fillcolor=EMERALD, opacity=0.14, line_width=0)
             fig_curve.add_trace(go.Scatter(x=curve["threshold"], y=curve["smooth_nb"], mode="lines", line=dict(color=INDIGO, width=3), fill="tozeroy", fillcolor="rgba(99, 91, 255, 0.09)"))
-            fig_curve.add_vline(x=M["threshold"]["threshold"], line_color=EMERALD, line_width=2, annotation_text="0.24 optimal", annotation_position="bottom right", annotation_font_color="#0E5A49")
+            fig_curve.add_vline(x=M["threshold"]["threshold"], line_color=EMERALD, line_width=2, annotation_text=f"{M['threshold']['threshold']:.2f} optimal", annotation_position="bottom right", annotation_font_color="#0E5A49")
             fig_curve.add_vline(x=0.50, line_color=TERRACOTTA, line_dash="dash", line_width=1.6, annotation_text="0.50 default", annotation_position="top right", annotation_font_color=TERRACOTTA)
-            fig_curve.add_annotation(x=0.26, y=curve["smooth_nb"].max() * 1.07, text="Optimal plateau (20-32%)", showarrow=False, font=dict(size=11, color="#0E5A49"))
+            fig_curve.add_annotation(x=0.26, y=curve["smooth_nb"].max() * 1.07, text=f"Optimal plateau ({M['threshold']['plateau_low']:.0%}-{M['threshold']['plateau_high']:.0%})", showarrow=False, font=dict(size=11, color="#0E5A49"))
             fig_curve.update_layout(xaxis_title="Decision Cutoff", yaxis_title="Net Benefit / 1,000 ($)", yaxis_range=[0, curve["smooth_nb"].max() * 1.18])
             style_saas_fig(fig_curve, height=290, margin=dict(l=12, r=20, t=24, b=12))
             st.plotly_chart(fig_curve, width="stretch", theme=None)
@@ -766,7 +770,11 @@ else:
             st.dataframe(art["cw_exp"], width="stretch", hide_index=True)
     with d2:
         with st.container(border=True):
-            st.markdown("<div class='section-title'>Subgroup Fairness Audit (Threshold 0.24)</div><div class='section-sub'>Protected attributes excluded from training; checked post-hoc on test set</div>", unsafe_allow_html=True)
+            st.markdown(
+                f"<div class='section-title'>Subgroup Fairness Audit (Threshold {M['threshold']['threshold']:.2f})</div>"
+                "<div class='section-sub'>Protected attributes excluded from training; checked post-hoc on test set</div>",
+                unsafe_allow_html=True,
+            )
             st.dataframe(art["group_chk"], width="stretch", hide_index=True)
         with st.container(border=True):
             st.markdown("<div class='section-title'>Leakage &amp; Collinearity Diagnostics</div>", unsafe_allow_html=True)

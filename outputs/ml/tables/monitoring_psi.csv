@@ -1,0 +1,12 @@
+feature,kind,psi,status
+predicted_probability,score,0.01352,stable
+MonthlyCharges,numeric,0.00877,stable
+tenure,numeric,0.00708,stable
+PaymentMethod,categorical,0.00455,stable
+OnlineSecurity,categorical,0.00147,stable
+Dependents,categorical,0.00133,stable
+InternetService,categorical,0.001,stable
+TechSupport,categorical,0.00092,stable
+Partner,categorical,0.0009,stable
+Contract,categorical,0.00065,stable
+PaperlessBilling,categorical,0.00015,stable
