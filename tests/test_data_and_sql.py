@@ -44,3 +44,16 @@ def test_warehouse_enforces_integrity(clean_df, tmp_path):
             conn.execute("INSERT INTO churn_labels VALUES ('x', 'Maybe', 5)")
         with pytest.raises(sqlite3.IntegrityError):          # primary key
             conn.execute("INSERT INTO customers SELECT * FROM customers LIMIT 1")
+
+
+def test_analysis_cte_and_window_queries_run(clean_df, tmp_path):
+    from churn_analysis import sql_analysis
+    db = tmp_path / "analysis.db"
+    sql_analysis.build_database(config.CLEAN_CSV, db)
+    res = sql_analysis.run_all_queries(db_path=db, results_dir=tmp_path / "tables")
+    assert "09_cohort_retention_windows" in res
+    assert "10_decile_lift_cte" in res
+    lift = res["10_decile_lift_cte"]
+    assert len(lift) == 10
+    assert lift["cum_churn_captured_pct"].iloc[-1] == pytest.approx(100.0, abs=0.01)
+    assert lift["decile_lift"].iloc[0] > lift["decile_lift"].iloc[-1]

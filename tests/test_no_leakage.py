@@ -55,3 +55,13 @@ def test_unseen_category_and_missing_values_do_not_crash(sample_df):
     x.loc[2, "Contract"] = "Weekly"
     p = pipe.predict_proba(x)[:, 1]
     assert np.isfinite(p).all() and ((p >= 0) & (p <= 1)).all()
+
+
+def test_hash_split_is_invariant_to_row_order(clean_df):
+    from churn_ml.pipeline import split_data
+    tr1, te1 = split_data(clean_df)
+    shuffled = clean_df.sample(frac=1.0, random_state=99).reset_index(drop=True)
+    tr2, te2 = split_data(shuffled)
+    assert tr1[config.ID_COL].tolist() == tr2[config.ID_COL].tolist()
+    assert te1[config.ID_COL].tolist() == te2[config.ID_COL].tolist()
+    assert set(tr1[config.ID_COL]).isdisjoint(set(te1[config.ID_COL]))

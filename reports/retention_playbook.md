@@ -136,13 +136,13 @@ of its price; a price test could.
 
 The segment rules above are a starting point. The predictive phase
 (`src/churn_ml`, `notebooks/01_churn_prediction_end_to_end.ipynb`) scores every
-customer: held-out ROC-AUC 0.848 (95% CI 0.826–0.869). Under the stated economics
+customer: held-out ROC-AUC 0.861 (95% CI 0.839–0.881). Under the stated economics
 (offer cost $25, 25% of would-be churners saved, 50% margin, 12-month horizon),
 offering a retention deal to customers above a 24% churn probability earns
-**$13,891 per 1,000 customers** (95% CI $11,606–$16,067) — $2,473 more than the best of the
-segment rules above ("offer everyone on a month-to-month contract"; CI $1,750–$3,198).
+**$14,751 per 1,000 customers** (95% CI $12,313–$17,291) — $2,577 more than the best of the
+segment rules above ("offer everyone on a month-to-month contract"; CI $1,904–$3,309).
 The model's biggest drivers confirm the segments: tenure (21% of the model's
-signal), internet service type (19%) and contract type (19%). A ranked list of
+signal), contract type (19%) and internet service type (19%). A ranked list of
 1,438 currently-active customers worth contacting, each with their top-3 reasons, is
 in `outputs/ml/tables/retention_call_list.csv`. The save rate is an assumption —
 pilot before scaling (see `reports/business_summary.pdf`).

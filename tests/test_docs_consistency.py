@@ -109,3 +109,93 @@ def test_notebook_is_executed_and_reproduces_the_pipeline():
     assert not [o for c in code for o in c["outputs"] if o["output_type"] == "error"]
     last = "".join("".join(o.get("text", "")) for o in code[-1]["outputs"])
     assert "REPRODUCIBILITY CHECK - all" in last and "MISMATCH" not in last
+
+
+def test_readme_all_tables_and_stats_match_outputs(metrics_json):
+    """Every table row and comparison metric in README.md must match metrics.json and CSVs."""
+    text = _read("README.md")
+    M = metrics_json
+    T = M["test"]
+    chal = M["cv"]["challenger"]
+
+    # 1. Held-out test metrics for EVERY model (including XGBoost, LightGBM, Random Forest)
+    test_df = pd.read_csv(ROOT / "outputs/ml/tables/test_metrics_all_models.csv")
+    for r in test_df.itertuples():
+        expected = f"| {r.model} | {r.roc_auc:.4f} | {r.pr_auc:.4f} | {r.brier:.4f} |"
+        assert expected in text, f"README test-metrics row mismatch: {expected}"
+
+    # 2. Paired bootstrap against challenger (sign & magnitude) and CV folds better
+    pb = pd.read_csv(ROOT / "outputs/ml/tables/test_paired_bootstrap.csv")
+    ch_row = pb[(pb["final_vs"] != "Logistic regression (naive baseline)") & (pb["metric"] == "pr_auc")].iloc[0]
+    assert f"{ch_row['diff']:+.4f}" in text, f"README missing paired PR-AUC diff {ch_row['diff']:+.4f}"
+    assert f"{ch_row['ci_low']:+.4f} to {ch_row['ci_high']:+.4f}" in text
+
+    from churn_ml.models import MODEL_LABELS
+    sel = pd.DataFrame(M["cv"]["selection_table"]).set_index("model")
+    folds_str = str(sel.loc[MODEL_LABELS[chal], "folds_better_than_baseline"])
+    assert f"{folds_str} folds" in text, f"README missing CV folds comparison {folds_str} folds"
+
+    # 3. Feature ablation table (every feature set, Logistic + XGBoost)
+    abl = pd.read_csv(ROOT / "outputs/ml/tables/feature_ablation.csv")
+    for fs in dict.fromkeys(abl["feature_set"]):
+        sub = abl[abl["feature_set"] == fs].set_index("model")
+        lr = sub.loc[MODEL_LABELS["logreg_log_tenure"]]
+        xg = sub.loc[MODEL_LABELS["xgboost"]]
+        expected = f"| {fs} | {int(lr['n_features'])} | {lr['pr_auc_mean']:.4f} | {xg['pr_auc_mean']:.4f} |"
+        assert expected in text, f"README ablation row mismatch: {expected}"
+
+    # 4. CV model comparison table
+    cv = pd.read_csv(ROOT / "outputs/ml/tables/cv_model_comparison.csv")
+    for m_key in ("logreg_naive", "logreg_log_tenure", "random_forest", "xgboost", "lightgbm"):
+        d_row = cv[(cv["model"] == m_key) & (cv["stage"] == "default")].iloc[0]
+        t_sub = cv[(cv["model"] == m_key) & (cv["stage"] == "tuned")]
+        if len(t_sub):
+            t_row = t_sub.iloc[0]
+            expected = f"| {MODEL_LABELS[m_key]} | {d_row['pr_auc_mean']:.4f} ± {d_row['pr_auc_sd']:.3f} | {t_row['pr_auc_mean']:.4f} ± {t_row['pr_auc_sd']:.3f} | {t_row['roc_auc_mean']:.4f} |"
+        else:
+            expected = f"| {MODEL_LABELS[m_key]} | {d_row['pr_auc_mean']:.4f} ± {d_row['pr_auc_sd']:.3f} | - | {d_row['roc_auc_mean']:.4f} |"
+        assert expected in text, f"README CV row mismatch: {expected}"
+
+    # 5. SHAP agreement (Spearman + top-5 overlap) and Strategy comparison rows
+    ag = M["shap"]["agreement"]
+    assert f"**{ag['spearman']:.3f}**" in text
+    assert f"**{ag['top5_overlap']}/5**" in text
+    strat = pd.read_csv(ROOT / "outputs/ml/tables/strategy_comparison_test.csv")
+    for r in strat.itertuples():
+        if r.strategy == "Do nothing":
+            continue
+        prec_txt = "-" if pd.isna(r.precision) else pct(r.precision)
+        expected = f"| {r.strategy} | {pct(r.share_contacted)} | {prec_txt} | {pct(r.recall)} | {usd(r.net_benefit_per_1000)} | {pct(r.pct_of_oracle)} |"
+        assert expected in text, f"README strategy row mismatch: {expected}"
+
+    # 6. Subgroup check table
+    grp = pd.read_csv(ROOT / "outputs/ml/tables/group_check_test.csv")
+    for r in grp.itertuples():
+        expected = f"| {r.attribute} | {r.group} | {int(r.n)} | {pct(r.churn_rate)} | {pct(r.flagged_share)} | {pct(r.recall)} | {pct(r.precision)} | {pct(r.false_positive_rate)} |"
+        assert expected in text, f"README group row mismatch: {expected}"
+
+    # 7. Survival & Monitoring outputs if present
+    surv_p = ROOT / "outputs/ml/metrics_survival.json"
+    if surv_p.exists():
+        surv = json.loads(surv_p.read_text(encoding="utf-8"))
+        assert f"{surv['cox_c_index_test']:.3f}" in text
+        assert "0.00e+00" not in text
+    mon_p = ROOT / "outputs/ml/metrics_monitoring.json"
+    if mon_p.exists():
+        mon = json.loads(mon_p.read_text(encoding="utf-8"))
+        assert f"{mon['max_psi']:.4f}" in text and f"{mon['ece']:.4f}" in text
+
+
+def test_no_stale_numbers_or_out_of_scope_terms_in_docs_and_dashboards():
+    """Fail if stale split/metric numbers or out-of-scope deployment tools appear in docs or dashboards."""
+    targets = [
+        ROOT / "README.md",
+        *sorted((ROOT / "reports").glob("*.md")),
+        ROOT / "dashboards" / "web" / "index.html",
+        ROOT / "dashboards" / "streamlit" / "app.py",
+    ]
+    forbidden = re.compile(r"5,634|1,409|13,891|\bdocker\b|\bfastapi\b|\bmlflow\b", re.I)
+    for path in targets:
+        text = path.read_text(encoding="utf-8")
+        hits = forbidden.findall(text)
+        assert not hits, f"{path.relative_to(ROOT)} contains forbidden/stale tokens: {hits}"
