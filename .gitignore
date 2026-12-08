@@ -19,3 +19,4 @@ Thumbs.db
 # Derived artefacts that the pipelines regenerate (kept out of version control)
 data/processed/*.db
 outputs/ml/cache/
+mlruns/

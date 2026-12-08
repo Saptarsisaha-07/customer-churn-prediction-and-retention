@@ -2,7 +2,7 @@
 
 Protocol (decided BEFORE looking at any test-set number)
 --------------------------------------------------------
-1. Hold out a stratified 20% test set.  Nothing below uses it to choose anything; it is only used for reporting (step 9).
+1. Hold out a deterministic customerID-hash 20% test set.  Nothing below uses it to choose anything; it is only used for reporting (step 9).
 2. Leakage / collinearity diagnostics and a feature ablation, on the training split only.
 3. Baselines first (naive + fair logistic regression), then Random Forest, XGBoost, LightGBM.
 4. Tune with Optuna (CV seeds differ from the reporting seeds).
@@ -16,6 +16,7 @@ Every number the README / business summary quotes is written to outputs/ml/metri
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import platform
 import sys
@@ -34,7 +35,6 @@ import xgboost
 from scipy import stats
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.linear_model import LinearRegression
-from sklearn.model_selection import train_test_split
 
 SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
@@ -87,10 +87,16 @@ def load_data() -> pd.DataFrame:
     return table
 
 
+def _hash_is_test(customer_id: str, seed: int = config.RANDOM_STATE, test_size: float = config.TEST_SIZE) -> bool:
+    """Deterministic per-customer split membership invariant to row order and dataset edits."""
+    digest = hashlib.sha256(f"{seed}:{customer_id}".encode("utf-8")).digest()
+    return (int.from_bytes(digest[:8], "big") / (1 << 64)) < test_size
+
+
 def split_data(df: pd.DataFrame):
-    tr, te = train_test_split(np.arange(len(df)), test_size=config.TEST_SIZE,
-                              stratify=df[config.TARGET], random_state=config.RANDOM_STATE)
-    train, test = df.iloc[tr].reset_index(drop=True), df.iloc[te].reset_index(drop=True)
+    is_test = df[config.ID_COL].astype(str).map(lambda cid: _hash_is_test(cid)).to_numpy()
+    train = df.loc[~is_test].sort_values(config.ID_COL).reset_index(drop=True)
+    test = df.loc[is_test].sort_values(config.ID_COL).reset_index(drop=True)
     assign = pd.concat([train[[config.ID_COL]].assign(split="train"), test[[config.ID_COL]].assign(split="test")])
     _save_table(assign, "split_assignment.csv")
     return train, test

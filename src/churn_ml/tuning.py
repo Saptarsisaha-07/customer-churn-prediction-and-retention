@@ -57,9 +57,11 @@ def suggest_params(trial: optuna.Trial, name: str) -> dict:
 
 
 def _cache_key(name: str, X: pd.DataFrame, y: pd.Series, n_trials: int, n_repeats: int) -> str:
+    id_src = X[config.ID_COL] if config.ID_COL in X.columns else X.index
     payload = json.dumps({"m": name, "n": len(y), "pos": int(y.sum()), "cols": list(X.columns),
                           "trials": n_trials, "rep": n_repeats, "seed": config.TUNING_CV_SEED,
-                          "rs": config.RANDOM_STATE, "drop": sorted(config.DEFAULT_DROP), "idsum": int(pd.util.hash_pandas_object(X.index).sum() % 10**9)})
+                          "rs": config.RANDOM_STATE, "drop": sorted(config.DEFAULT_DROP),
+                          "idsum": int(pd.util.hash_pandas_object(id_src, index=False).sum() % 10**9)})
     return hashlib.md5(payload.encode()).hexdigest()[:12]
 
 

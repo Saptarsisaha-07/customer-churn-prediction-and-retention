@@ -15,8 +15,8 @@ Terminology used throughout the project:
                         probabilities (src/churn_ml).
 
 Every assumption behind a derived number is stated in a comment next
-to it, on purpose: an interviewer's first question about any KPI
-slide is usually "how did you get that number?".
+to it, so anyone asking "how did we get that number?" can trace the
+exact calculation.
 """
 import json
 from pathlib import Path

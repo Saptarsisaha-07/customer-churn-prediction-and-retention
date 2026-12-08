@@ -1,3 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "customer-churn-retention"
+version = "0.2.0"
+description = "End-to-end telco customer churn analytics, leakage-checked ML, explainability, survival horizon, and cost-based retention decisioning."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2,<4",
+    "numpy>=1.26,<3",
+    "scipy>=1.11,<2",
+    "scikit-learn>=1.5,<2",
+    "matplotlib>=3.8,<4",
+    "seaborn>=0.13,<0.14",
+    "xgboost>=2.0,<4",
+    "lightgbm>=4.0,<5",
+    "shap>=0.46,<1",
+    "optuna>=3.5,<6",
+    "joblib>=1.3,<2",
+    "reportlab>=4.0,<6",
+    "streamlit>=1.35,<2",
+    "plotly>=5.20,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "nbconvert>=7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.pyrefly]
 preset = "basic"
 search-path = ["src"]
